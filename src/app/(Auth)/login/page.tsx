@@ -1,17 +1,14 @@
-import  Button  from "@/components/ui/button/Button";
-import { Plus } from "lucide-react";
+import AuthHero from "@/components/layout/Auth/AuthHero";
+import LoginForm from "../../../features/auth/components/LoginForm";
 
-
-export default function loginPage() {
+export default function LoginPage() {
   return (
-    <>
-      <main className="grid grid-cols-2 min-h-screen">
-        <section>
-          Hello
-          <Button variant="icon"> <Plus /> Start Exam</Button>
-        </section>
-        <section>Amal Nasr</section>
-      </main>
-    </>
+    <main className="flex min-h-screen">
+      <AuthHero />
+
+      <section className="flex flex-1 items-center justify-center px-6 py-12">
+        <LoginForm />
+      </section>
+    </main>
   );
 }

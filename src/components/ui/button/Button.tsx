@@ -3,7 +3,7 @@
 import type { ButtonProps, ButtonSize, ButtonVariant } from "./button.types";
 
 const variants: Record<ButtonVariant, string> = {
-  default: "bg-default text-white hover:bg-blue-700",
+  default: "bg-blue-600 text-white hover:bg-blue-700",
 
   secondary: "bg-grey-200 text-grey-900 hover:bg-grey-200",
 
@@ -13,7 +13,7 @@ const variants: Record<ButtonVariant, string> = {
 
   ghost: "bg-transparent text-foreground hover:bg-grey-100",
 
-  icon: "bg-default text-white hover:bg-blue-700",
+  icon: "bg-blue-600 text-white hover:bg-blue-700",
 };
 
 const sizes: Record<ButtonSize, string> = {
