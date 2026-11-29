@@ -21,18 +21,19 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Assessly",
-  description: "Assessly is a platform that allows you to create and manage assessments for various purposes, including education, recruitment, and skill evaluation. It provides tools for creating quizzes, tests, and surveys, as well as analyzing results and generating reports.",
+  description:
+    "Assessly is a platform that allows you to create and manage assessments for various purposes, including education, recruitment, and skill evaluation. It provides tools for creating quizzes, tests, and surveys, as well as analyzing results and generating reports.",
 };
 
-export default function RootLayout({ children }: {children: ReactNode}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
-      <Providers>
-        <body className="min-h-full flex flex-col">{children}</body>
-      </Providers>
+      <body className="min-h-full flex flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

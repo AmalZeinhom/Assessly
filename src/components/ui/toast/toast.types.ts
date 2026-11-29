@@ -6,4 +6,5 @@ export interface ToastProps {
   message: string;
   variant?: ToastVariant;
   icon?: ReactNode;
+  visible?: ReactNode
 }

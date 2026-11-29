@@ -6,7 +6,8 @@ export type ButtonVariant =
   | "distructive"
   | "ghost"
   | "outline"
-  | "icon";
+  | "icon"
+  | "light";
 
 export type ButtonSize = "sm" | "md" | "lg";
 

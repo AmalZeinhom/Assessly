@@ -14,6 +14,8 @@ const variants: Record<ButtonVariant, string> = {
   ghost: "bg-transparent text-foreground hover:bg-grey-100",
 
   icon: "bg-blue-600 text-white hover:bg-blue-700",
+
+  light: "bg-blue-50 text-foreground border border-blue-600 hover:bg-blue-100",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -43,7 +45,7 @@ export default function Button({
       aria-busy={loading}
       className={`
         inline-flex items-center justify-center gap-2
-        rounded-md font-medium cursor-pointer
+        font-medium cursor-pointer
         transition-colors duration-200
         focus-visible:outline-none
         focus-visible:ring-2

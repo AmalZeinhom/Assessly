@@ -72,7 +72,7 @@
 
   --ds-background: #ffffff;
   --ds-surface: #ffffff;
-  --ds-foreground: #171717;
+  --ds-foreground: var(--gray-800);
   --ds-border: var(--gray-200);
 
   /* Typography */

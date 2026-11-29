@@ -3,17 +3,14 @@
 import Button from "@/components/ui/button/Button";
 import TextInput from "@/components/ui/input/components/TextInput";
 import PasswordInput from "@/components/ui/input/PasswordInput/PasswordInput";
-import { loginSchema } from "@/features/auth/schemas/login.schema";
+import { loginSchema, LoginValues } from "@/features/auth/schemas/login.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import type { z } from "zod";
 import FormError from "@/components/ui/feedback/FormError";
-
-type LoginValues = z.infer<typeof loginSchema>;
-
+import { login } from "../api/login";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -31,32 +28,28 @@ export default function LoginForm() {
   async function onSubmit(values: LoginValues) {
     setServerError("");
 
-    try {
-      const res = await fetch(`/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!res.ok) {
-        switch (res.status) {
-          case 401:
-            setServerError("Invalid username or password");
-            break;
+    const result = await login(values);
 
-          case 403:
-            setServerError("Please verify your email first");
-            break;
+    if (!result.ok) {
+      switch (result.code) {
+        case "INVALID":
+          setServerError("Invalid username or password");
+          break;
 
-          default:
-            setServerError("Something went wrong. Please try again.");
-        }
+        case "UNVERIFIED":
+          setServerError("Please verify your email first");
+          break;
 
-        return;
+        case "NETWORK":
+        case "UNKNOWN":
+          setServerError("Something went wrong. Please try again.");
+          break;
       }
-      router.replace("/dashboard");
-    } catch {
-      setServerError("Something went wrong. Please try again.");
+
+      return
     }
+
+    router.replace("/dashboard")
   }
 
   return (
@@ -104,7 +97,7 @@ export default function LoginForm() {
 
       <p className="mt-6 text-center text-xs text-slate-500">
         Don&apos;t have an account?{" "}
-        <Link href="/register" className="text-blue-600 hover:underline">
+        <Link href="/send-email" className="text-blue-600 hover:underline">
           Create yours
         </Link>
       </p>

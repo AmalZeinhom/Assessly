@@ -47,7 +47,7 @@ function ExamPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-[540px] px-3 py-6 sm:px-7"
+      className="relative mx-auto w-full max-w-135 px-3 py-6 sm:px-7"
     >
       <div className="absolute left-0 top-14 hidden items-center gap-3 rounded-2xl border border-gray-100 bg-surface px-4 py-3 shadow-lg shadow-blue-950/5 sm:flex">
         <span className="inline-flex size-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
@@ -162,7 +162,7 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-surface">
       <header className="relative z-10 border-b border-gray-100 bg-surface/90">
-        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-19 max-w-7xl items-center justify-between px-5 sm:px-8">
           <BrandMark />
 
           <nav
@@ -200,9 +200,9 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative bg-gradient-to-br from-blue-50 via-surface to-gray-50">
-        <div className="pointer-events-none absolute -right-32 -top-40 size-[520px] rounded-full bg-blue-100/50 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-48 left-1/4 size-[420px] rounded-full bg-blue-50 blur-3xl" />
+      <section className="relative bg-linear-to-br from-blue-50 via-surface to-gray-50">
+        <div className="pointer-events-none absolute -right-32 -top-40 size-130 rounded-full bg-blue-100/50 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-48 left-1/4 size-105 rounded-full bg-blue-50 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:py-24">
           <div className="max-w-xl">
@@ -335,7 +335,7 @@ export default function Home() {
               ["For learners", "Practice with a clear path to progress."],
               ["For teams", "Bring your assessments into one workspace."],
               ["For every goal", "Make each result useful for what comes next."],
-            ].map(([title, description], index) => (
+            ].map(([title, description]) => (
               <div
                 key={title}
                 className="rounded-2xl border border-white/10 bg-white/5 p-5"
