@@ -1,21 +1,20 @@
-"use client";
-
 import { ChangeEvent, SyntheticEvent, useId, useState } from "react";
 import { OTPInputProps } from "../input.types";
 import FormField from "../components/FormField";
 
-
 export default function OTPInput({
   id,
   name,
-  label,
+  label = "",
   value,
   onChange,
+  onBlur,
   length = 6,
   status = "default",
   errorMessage,
   disabled = false,
   required = false,
+  className = "",
 }: OTPInputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -54,7 +53,7 @@ export default function OTPInput({
 
     return [
       "flex h-12 w-12 items-center justify-center",
-      "rounded-md border text-lg font-semibold",
+      "border text-lg font-semibold",
       "transition-colors",
       hasError
         ? "border-distructive bg-background"
@@ -81,7 +80,7 @@ export default function OTPInput({
         dir="ltr"
         className={`relative flex w-full gap-2 ${
           disabled ? "cursor-not-allowed" : "cursor-text"
-        }`}
+        }${className}`}
       >
         {Array.from({ length }, (_, index) => (
           <div key={index} aria-hidden="true" className={getSlotStyles(index)}>
@@ -99,7 +98,10 @@ export default function OTPInput({
             setIsFocused(true);
             handleFocus(event.currentTarget);
           }}
-          onBlur={() => setIsFocused(false)}
+          onBlur={() => {
+            setIsFocused(false);
+            onBlur?.();
+          }}
           onClick={(event) => handleFocus(event.currentTarget)}
           onSelect={handleSelect}
           inputMode="numeric"

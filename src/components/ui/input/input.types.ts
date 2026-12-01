@@ -66,14 +66,16 @@ export interface PhoneInputProps extends Omit<
 export interface OTPInputProps {
   id?: string;
   name?: string;
-  label: string;
+  label?: string;
   value: string;
   onChange: (value: string) => void;
+  onBlur?: () => void;
   length?: number;
   status?: InputStatus;
   errorMessage?: string;
   disabled?: boolean;
   required?: boolean;
+  className?: string;
 }
 
 //!#############################
