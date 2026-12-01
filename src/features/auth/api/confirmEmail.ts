@@ -15,7 +15,7 @@ export async function confirmEmail(
       {
         method: "POST",
         headers: {
-          Content_Type: "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(values),
       },

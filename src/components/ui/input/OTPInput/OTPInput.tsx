@@ -75,12 +75,13 @@ export default function OTPInput({
       status={status}
       errorMessage={errorMessage}
       required={required}
+      errorClassName="text-center"
     >
       <div
         dir="ltr"
         className={`relative flex w-full gap-2 ${
           disabled ? "cursor-not-allowed" : "cursor-text"
-        }${className}`}
+        } ${className}`}
       >
         {Array.from({ length }, (_, index) => (
           <div key={index} aria-hidden="true" className={getSlotStyles(index)}>

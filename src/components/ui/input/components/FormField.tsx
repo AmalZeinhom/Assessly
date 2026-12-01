@@ -7,6 +7,7 @@ export default function FormField({
   status = "default",
   errorMessage,
   required = false,
+  errorClassName = "",
   children,
 }: FormFieldProps) {
 
@@ -27,7 +28,7 @@ export default function FormField({
       {children}
 
       {status == "error" && errorMessage && (
-          <p className="text-xs text-distructive" id={errorMessageId} role="alert">
+          <p className={`text-xs text-distructive ${errorClassName}`} id={errorMessageId} role="alert">
             {errorMessage}
           </p>
       )}

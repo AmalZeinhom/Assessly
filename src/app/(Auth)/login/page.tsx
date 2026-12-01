@@ -1,5 +1,5 @@
 import AuthHero from "@/components/layout/Auth/AuthHero";
-import LoginForm from "../../../features/auth/components/LoginForm";
+import LoginForm from "../../../features/auth/forms/LoginForm";
 
 export default function LoginPage() {
   return (

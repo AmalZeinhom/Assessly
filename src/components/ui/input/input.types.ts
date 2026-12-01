@@ -11,6 +11,7 @@ export interface FormFieldProps {
   status?: InputStatus;
   errorMessage?: string;
   required?: boolean;
+  errorClassName?: string;
   children: ReactNode;
 }
 
