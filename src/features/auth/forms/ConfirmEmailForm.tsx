@@ -45,7 +45,7 @@ export default function ConfirmEmailForm() {
         <Toast message={"Email Verified successfully"} visible={t.visible} />
       ));
 
-      router.replace("/register");
+      router.push(`/register?email=${encodeURIComponent(values.email)}`);
 
       return;
     }

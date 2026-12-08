@@ -57,7 +57,7 @@ export interface PhoneInputProps extends Omit<
   TextInputProps,
   "type" | "startIcon" | "endIcon" | "startIconContainerClassName"
 > {
-  countryCode: CountryCode;
+  countryCode?: CountryCode;
   onCountryChange: (country: PhoneCountry) => void;
   countries?: PhoneCountry[];
 }
