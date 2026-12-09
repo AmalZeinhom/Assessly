@@ -1,7 +1,7 @@
 import AuthHero from "@/components/layout/Auth/AuthHero";
 import SendEmailForm from "@/features/auth/forms/SendEmailForm";
 
-export default function SendEmail() {
+export default function sendEmail() {
   return (
     <main className="flex min-h-screen">
       <AuthHero />

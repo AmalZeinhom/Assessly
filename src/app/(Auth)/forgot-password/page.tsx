@@ -2,7 +2,7 @@ import AuthHero from '@/components/layout/Auth/AuthHero'
 import ForgotEmailForm from '@/features/auth/forms/ForgotEmailForm'
 import React from 'react'
 
-export default function page() {
+export default function forgotPassword() {
   return (
     <main className="flex min-h-screen">
           <AuthHero />

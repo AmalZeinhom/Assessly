@@ -7,7 +7,7 @@ interface RegisterPageProps {
   }>;
 }
 
-export default async function RegisterPage({
+export default async function register({
   searchParams,
 }: RegisterPageProps) {
   const { email } = await searchParams;

@@ -1,7 +1,7 @@
 import AuthHero from "@/components/layout/Auth/AuthHero";
 import ConfirmEmailForm from "@/features/auth/forms/ConfirmEmailForm";
 
-export default function ConfirmEmail() {
+export default function confirmEmail() {
   return (
     <main className="flex min-h-screen">
       <AuthHero />
