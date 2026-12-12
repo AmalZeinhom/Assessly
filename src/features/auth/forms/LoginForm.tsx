@@ -46,10 +46,10 @@ export default function LoginForm() {
           break;
       }
 
-      return
+      return;
     }
 
-    router.replace("/dashboard")
+    router.replace("/diplomas");
   }
 
   return (

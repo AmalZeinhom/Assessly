@@ -1,14 +1,5 @@
-import AuthHero from "@/components/layout/Auth/AuthHero";
-import LoginForm from "../../../features/auth/forms/LoginForm";
+import LoginForm from "@/features/auth/forms/LoginForm";
 
 export default function login() {
-  return (
-    <main className="flex min-h-screen">
-      <AuthHero />
-
-      <section className="flex flex-1 items-center justify-center px-6 py-12">
-        <LoginForm />
-      </section>
-    </main>
-  );
+  return <LoginForm />;
 }

@@ -1,7 +1,16 @@
-import React from 'react'
+import Sidebar from "@/components/layout/Dashboard/Sidebar";
+import type { ReactNode } from "react";
 
-export default function latout() {
+interface DashboardLayoutProps {
+  children: ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <div>latout</div>
-  )
+    <div className="grid min-h-screen grid-cols-[244px_minmax(0,1fr)]">
+      <Sidebar />
+
+      <main className="min-w-0">{children}</main>
+    </div>
+  );
 }

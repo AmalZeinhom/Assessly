@@ -24,25 +24,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const nextResponse = NextResponse.json({
-      user: data.user,
-    });
+    const { user, token } = data.payload;
+    const nextResponse = NextResponse.json({ user });
 
-    nextResponse.cookies.set("accessToken", data.token, {
-      httpOnly: true,   //Prevent js from reading token
+    nextResponse.cookies.set("accessToken", token, {
+      httpOnly: true, //Prevent js from reading token
       secure: process.env.NODE_ENV === "production", //send cookie only over https in production
-      sameSite: "lax", //reduce CSRF attacks 
+      sameSite: "lax", //reduce CSRF attacks
       path: "/", //cookie is accessible from all routes
       maxAge: 60 * 60 * 24 * 7, //cookie will expire after 7 days
     });
 
     return nextResponse;
-  } catch {
-    {
-      return NextResponse.json(
-        { message: "Something went wrong. Please try again." },
-        { status: 500 },
-      );
-    }
+  } catch (error) {
+    console.error("Login Route Error:", error);
+    return NextResponse.json(
+      { message: "Something went wrong. Please try again." },
+      { status: 500 },
+    );
   }
 }

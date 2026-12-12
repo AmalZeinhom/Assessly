@@ -35,7 +35,7 @@ export default function AuthHero() {
       />
 
       <div className="z-50 p-10 flex flex-col gap-8 items-start">
-        <Image src={logo} alt="Assessly" className="h-auto w-50" />
+        <Image src={logo} alt="Assessly" className="h-auto w-52" />
 
         <h1 className="text-2xl max-w-md leading-snug font-extrabold text-gray-800 font-inter">
           Empower your learning journey with our smart exam platform.
