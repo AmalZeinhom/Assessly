@@ -20,7 +20,7 @@ export default function Header({title, icon: Icon, backHref} : DashboardHeaderPr
       )}
 
       <div className="flex min-h-19.25 flex-1 items-center gap-3 bg-blue-600 px-4 text-white">
-        <Icon className="w-6 h-6" />
+        <Icon className="w-8 h-8" />
 
         <h1 className="text-xl font-semibold font-inter">{title}</h1>
       </div>
