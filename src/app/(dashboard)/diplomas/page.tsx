@@ -3,6 +3,8 @@ import { getDiplomas } from "@/features/diplomas/api/getDiplomas";
 import DiplomasList from "@/features/diplomas/components/DiplomasList";
 import { GraduationCap, TriangleAlert } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export default async function DiplomasPage() {
   const result = await getDiplomas({ page: 1, limit: 6 });
 
