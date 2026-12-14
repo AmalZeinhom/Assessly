@@ -13,7 +13,7 @@ export default function DiplomaCard({
 }: DiplomaCardProps) {
   return (
     <article className="group overflow-hidden shadow-sm">
-      <div className="relative aspect-3/4">
+      <div className="relative aspect-3/4 cursor-pointer">
         <Image
           src={thumbnail}
           alt={title}

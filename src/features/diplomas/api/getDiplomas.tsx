@@ -10,7 +10,7 @@ export type GetDiplomasResult =
   | { ok: true; data: Diploma[]; metadata: PaginationMetadata }
   | { ok: false; message: string };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.API_URL;
 
 export async function getDiplomas({
   page = 1,
@@ -56,7 +56,6 @@ export async function getDiplomas({
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
         },
         // cache: "no-store" is used to ensure that the response is not cached by the browser or any intermediate caches. This is important for API requests where you want to always get the most up-to-date data from the server, especially when dealing with dynamic content like diplomas that may change frequently.
         cache: "no-store",

@@ -17,8 +17,9 @@ export default async function DiplomasPage() {
     );
   }
 
+
   return (
-    <DashboardPageLayout title="Diplomas" icon={GraduationCap}>
+    <DashboardPageLayout title="Diplomas" icon={GraduationCap} label="Diplomas">
       <DiplomasList
         initialDiplomas={result.data}
         initialMetadata={result.metadata}

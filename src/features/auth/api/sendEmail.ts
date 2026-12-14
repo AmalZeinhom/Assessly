@@ -4,7 +4,7 @@ export type SendEmailResults =
   | { ok: true }
   | { ok: false; code: "NETWORK" | "UNKNOWN" | "EMAIL_EXISTS" };
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const API_URL = process.env.API_URL;
 
 export async function sendEmailVerification(
   values: SendEmailValues,

@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react";
 interface DashboardLayoutProps {
   children: ReactNode;
   title: string;
+  label: string;
   icon: LucideIcon;
   backHref?: string;
 }
@@ -14,13 +15,14 @@ interface DashboardLayoutProps {
 export default function DashboardPageLayout({
   children,
   title,
+  label,
   icon,
   backHref,
 }: DashboardLayoutProps) {
   return (
     <>
       <Breadcrumbs
-        items={[{ label: title }]}
+        items={[{ label: label }]}
       />
 
       <Header title={title} icon={icon} backHref={backHref} />

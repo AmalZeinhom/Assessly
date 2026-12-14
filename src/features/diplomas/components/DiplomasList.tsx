@@ -4,6 +4,7 @@ import { useState } from "react";
 import DiplomaCard from "./DiplomaCard";
 import type { Diploma, PaginationMetadata } from "../types/diploma.types";
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 interface DiplomasListProps {
   initialDiplomas: Diploma[];
@@ -51,15 +52,17 @@ export default function DiplomasList({
   }
 
   return (
-    <div className="p-4">
+    <div className="px-3">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {diplomas.map((diploma) => (
-          <DiplomaCard
-            key={diploma.id}
-            title={diploma.title}
-            description={diploma.description}
-            thumbnail={diploma.image}
-          />
+          <Link href={`/diplomas/${diploma.id}/exams`} key={diploma.id}>
+            <DiplomaCard
+              key={diploma.id}
+              title={diploma.title}
+              description={diploma.description}
+              thumbnail={diploma.image}
+            />
+          </Link>
         ))}
       </div>
 
@@ -74,7 +77,7 @@ export default function DiplomasList({
             className="flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600 disabled:opacity-50 cursor-pointer"
           >
             {isLoading ? "Loading..." : "Scroll to view more"}
-            <ChevronDown className = {isLoading ? "hidden" : "size-4"} />
+            <ChevronDown className={isLoading ? "hidden" : "size-4"} />
           </button>
         </div>
       )}

@@ -33,3 +33,12 @@ export interface GetDiplomaParams {
   immutable?: boolean;
   search?: string;
 }
+
+export interface DiplomaDetailsResponse {
+  status: boolean;
+  code: number;
+  payload: {
+    diploma: Diploma;
+  };
+  message?: string;
+}

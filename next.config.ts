@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "exam-app.elevate-bootcamp.cloud",
-        pathname: "/storage/entities/diploma/**",
+        pathname: "/storage/entities/**",
       },
     ],
   },

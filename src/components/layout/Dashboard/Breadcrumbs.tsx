@@ -11,7 +11,7 @@ interface BreadcrumbsProps {
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="px-4 py-3 cursor-pointer">
+    <nav aria-label="Breadcrumb" className="px-4 py-3">
       <ol className="flex items-center gap-2 text-sm">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
@@ -28,7 +28,10 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               )}
 
               {isLast ? (
-                <span aria-current="page" className="font-medium">
+                <span
+                  aria-current="page"
+                  className="font-medium cursor-pointer"
+                >
                   {item.label}
                 </span>
               ) : (
