@@ -16,11 +16,20 @@ export interface PaginationMetadata {
 }
 
 export interface DiplomaResponse {
-    status: boolean;
-    code: number;
-    payload: {
-        data: Diploma[];
-        metadata: PaginationMetadata;
-    }
-    message?: string
+  status: boolean;
+  code: number;
+  payload: {
+    data: Diploma[];
+    metadata: PaginationMetadata;
+  };
+  message?: string;
+}
+
+export interface GetDiplomaParams {
+  page?: number;
+  limit?: number;
+  sortBy?: "title" | "createdAt";
+  sortOrder?: "asc" | "desc";
+  immutable?: boolean;
+  search?: string;
 }
