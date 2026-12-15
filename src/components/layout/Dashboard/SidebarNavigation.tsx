@@ -33,7 +33,7 @@ export default function SidebarNavigation() {
             aria-current={isActive ? "page" : undefined}
             className={`
               flex h-9.5 items-center gap-3
-              border px-3 text-sm transition-colors
+              border px-3 text-sm transition-colors rounded-lg
               ${
                 isActive
                   ? "border-blue-500 bg-blue-100 text-blue-600"

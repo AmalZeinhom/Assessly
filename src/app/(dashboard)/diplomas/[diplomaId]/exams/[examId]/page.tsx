@@ -45,10 +45,11 @@ export default async function ExamIdPage({ params }: ExamPageProps) {
       <section className="p-6 w-full bg-surface mx-3">
         <ExamSession
           examId={examId}
+          diplomaId={diplomaId}
           examTitle={currentExam?.title ?? "Exam"}
           questions={publicQuestions}
           diplomaTitle={diplomaTitle}
-          durationMintus={currentExam?.duration ?? 0}
+          durationMinutes={currentExam?.duration ?? 0}
         />
       </section>
     </DashboardPageLayout>

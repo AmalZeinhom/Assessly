@@ -13,13 +13,13 @@ export default function Header({title, icon: Icon, backHref} : DashboardHeaderPr
         <Link
           href={backHref}
           aria-label="Go Back"
-          className="flex w-9.5 h-19.25 shrink-0 items-center justify-center border border-blue-500 text-blue-600"
+          className="flex w-9.5 h-15 shrink-0 items-center justify-center border border-blue-500 text-blue-600 hover:bg-blue-50 transition-colors rounded-lg"
         >
           <ChevronLeft size={20} />
         </Link>
       )}
 
-      <div className="flex min-h-19.25 flex-1 items-center gap-3 bg-blue-600 px-4 text-white">
+      <div className="flex min-h-15 flex-1 items-center gap-3 bg-blue-600 px-4 text-white rounded-lg">
         <Icon className="w-8 h-8" />
 
         <h1 className="text-xl font-semibold font-inter">{title}</h1>

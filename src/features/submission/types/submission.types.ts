@@ -1,4 +1,4 @@
-import { ExamAnswer } from "../exams/types/questions.type";
+import { ExamAnswer } from "@/features/exams/types/questions.type";
 
 export interface SubmitExamPayload {
   examId: string;
@@ -21,18 +21,29 @@ export interface Submission {
   updatedAt: string;
 }
 
+export interface SubmissionDetails extends Submission {
+  userId: string;
+  exam: {
+    id: string;
+    title: string;
+    duration: number;
+  };
+  startedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SubmissionAnswer {
+  id: string;
+  text: string;
+}
+
 export interface SubmissionAnalytics {
   questionId: string;
   questionText: string;
-  selectedAnswer: {
-    id: string;
-    text: string;
-  };
+  selectedAnswer: SubmissionAnswer;
   isCorrect: boolean;
-  correctAnswer: {
-    id: string;
-    text: string;
-  };
+  correctAnswer: SubmissionAnswer;
 }
 
 export interface SubmitExamResponse {
@@ -40,6 +51,15 @@ export interface SubmitExamResponse {
   code: number;
   payload: {
     submission: Submission;
+    analytics: SubmissionAnalytics[];
+  };
+}
+
+export interface SubmissionDetailsResponse {
+  status: boolean;
+  code: number;
+  payload: {
+    submission: SubmissionDetails;
     analytics: SubmissionAnalytics[];
   };
 }

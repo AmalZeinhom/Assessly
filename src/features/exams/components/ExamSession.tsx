@@ -1,6 +1,8 @@
 "use client";
 
 import Timer from "@/components/ui/timer/Timer";
+import submitExam from "@/features/submission/api/SubmitExam";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface ExamIdAnswer {
@@ -16,17 +18,20 @@ interface ExamQuestion {
 
 interface ExamSessionProps {
   examId: string;
+  diplomaId: string;
   examTitle: string;
   diplomaTitle: string;
-  durationMintus: number;
+  durationMinutes: number;
   questions: ExamQuestion[];
 }
 
 export default function ExamSession({
+  examId,
+  diplomaId,
   examTitle,
-  questions,
   diplomaTitle,
-  durationMintus,
+  questions,
+  durationMinutes,
 }: ExamSessionProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
@@ -34,11 +39,23 @@ export default function ExamSession({
     Record<string, string>
   >({});
 
-  const currentQuestion = questions[currentQuestionIndex];
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  const router = useRouter();
 
   const totalQuestions = questions.length;
 
+  if (totalQuestions === 0) {
+    return <p>No questions available for this exam.</p>;
+  }
+
+  const currentQuestion = questions[currentQuestionIndex];
   const selectedAnswerId = selectedAnswers[currentQuestion.id];
+
+  const allQuestionsAnswered = questions.every((question) =>
+    Boolean(selectedAnswers[question.id]),
+  );
 
   const isFirstQuestion = currentQuestionIndex === 0;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
@@ -62,8 +79,53 @@ export default function ExamSession({
     }
   }
 
-  if (totalQuestions === 0) {
-    return <p>No questions available for this exam.</p>;
+  async function handleSubmit() {
+    if (isSubmitting) return;
+
+    // selectedAnswers are an object, but the API is waiting an array. So we used (Object.keys) to convert from object to array
+    if (Object.keys(selectedAnswers).length !== totalQuestions) {
+      setSubmitError("Please answer all questions before submitting.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const storageKey = `exam-${examId}-startedAt`;
+      const storedStartedAt = sessionStorage.getItem(storageKey);
+
+      if (!storedStartedAt) {
+        throw new Error("Exam start time not found.");
+      }
+
+      const answers = Object.entries(selectedAnswers).map(
+        ([questionId, answerId]) => ({
+          questionId,
+          answerId,
+        }),
+      );
+
+      const result = await submitExam({
+        examId,
+        answers,
+        startedAt: new Date(Number(storedStartedAt)).toISOString(),
+      });
+
+      const submissionId = result.payload.submission.id;
+
+      sessionStorage.removeItem(storageKey);
+
+      router.push(
+        `/diplomas/${diplomaId}/exams/${examId}/answers/${submissionId}`,
+      );
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : "Something went wrong.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -83,7 +145,7 @@ export default function ExamSession({
               of {totalQuestions}
             </span>
             <div className="h-8 w-px bg-gray-200" aria-hidden="true" />
-            <Timer examId={examTitle} durationMinutes={durationMintus} />
+            <Timer examId={examId} durationMinutes={durationMinutes} />
           </div>
         </div>
 
@@ -119,7 +181,7 @@ export default function ExamSession({
                 type="button"
                 onClick={() => handleSelectAnswer(answer.id)}
                 aria-pressed={isSelected}
-                className={`w-full rounded-lg border p-4 text-left transition-colors ${
+                className={`w-full rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                   isSelected
                     ? "border-blue-600 bg-blue-50 text-blue-700"
                     : "border-gray-200 hover:border-blue-400"
@@ -140,7 +202,7 @@ export default function ExamSession({
         <button
           type="button"
           onClick={handlePrevious}
-          disabled={isFirstQuestion}
+          disabled={isFirstQuestion || isSubmitting}
           className="rounded-lg border px-5 py-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
@@ -148,13 +210,25 @@ export default function ExamSession({
 
         <button
           type="button"
-          onClick={handleNext}
-          disabled={isLastQuestion}
+          onClick={isLastQuestion ? handleSubmit : handleNext}
+          disabled={isSubmitting || (isLastQuestion && !allQuestionsAnswered)}
           className="rounded-lg bg-blue-600 px-5 py-2 text-white cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Next
+          {isSubmitting ? "Submitting..." : isLastQuestion ? "Submit" : "Next"}
         </button>
       </footer>
+
+      {submitError && (
+        <p role="alert" className="text-sm text-red-600 text-center">
+          {submitError}
+        </p>
+      )}
+
+      {isLastQuestion && !allQuestionsAnswered && (
+        <p className="text-sm text-gray-500 text-center">
+          Please answer all questions before submitting.
+        </p>
+      )}
     </section>
   );
 }

@@ -39,10 +39,10 @@ export default function Timer({ examId, durationMinutes }: ExamTimerProps) {
       }
     }
 
+    const intervalId = setInterval(updateTimer, 1000);
+    
     // Update immediately, then every second
     updateTimer();
-
-    const intervalId = setInterval(updateTimer, 1000);
 
     return () => clearInterval(intervalId);
   }, [examId, totalSeconds]);

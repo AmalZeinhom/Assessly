@@ -9,8 +9,8 @@ interface ExamCardProps {
 
 export default function ExamCard({ exam }: ExamCardProps) {
   return (
-    <article className="group relative flex gap-4 bg-blue-50 p-2 transition-colors hover:bg-blue-100/70">
-      <div className="relative size-14 shrink-0 border border-blue-200 bg-blue-100">
+    <article className="group relative flex gap-4 bg-blue-50 p-2 transition-colors hover:bg-blue-100/70 rounded-lg">
+      <div className="relative size-14 shrink-0 border border-blue-200 bg-blue-100 rounded-lg">
         <Image
           src={exam.image}
           alt={exam.title}
@@ -45,7 +45,7 @@ export default function ExamCard({ exam }: ExamCardProps) {
           <div className="flex items-center gap-2 text-xs font-mono">
             <Link
               href={`/diplomas/${exam.diplomaId}/exams/${exam.id}`}
-              className="bg-blue-600 text-white px-4 py-1.5 invisible translate-y-1 opacity-0
+              className="bg-blue-600 text-white px-4 py-1.5 rounded-lg invisible translate-y-1 opacity-0
                         transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
                         focus-visible:visible focus-visible:translate-y-0 focus-visible:opacity-100"
             >
