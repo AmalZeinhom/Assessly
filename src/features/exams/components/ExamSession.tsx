@@ -1,5 +1,6 @@
 "use client";
 
+import Timer from "@/components/ui/timer/Timer";
 import { useState } from "react";
 
 interface ExamIdAnswer {
@@ -17,6 +18,7 @@ interface ExamSessionProps {
   examId: string;
   examTitle: string;
   diplomaTitle: string;
+  durationMintus: number;
   questions: ExamQuestion[];
 }
 
@@ -24,6 +26,7 @@ export default function ExamSession({
   examTitle,
   questions,
   diplomaTitle,
+  durationMintus,
 }: ExamSessionProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
@@ -65,26 +68,33 @@ export default function ExamSession({
 
   return (
     <section className="space-y-6">
-      <header className="space-y-2">
-        <div className="flex justify-between items-center font-mono mb-0">
-          <h1 className="text-lg text-gray-800">
+      <header className="space-y-2 px-3">
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="min-w-0 text-lg font-medium font-mono text-gray-800">
             {diplomaTitle} - {examTitle}
           </h1>
 
-          <span className="text-xs text-gray-500">
-            Question{" "}
-            <span className="font-bold text-blue-600">
-              {currentQuestionIndex + 1}
-            </span>{" "}
-            of {totalQuestions}
-          </span>
+          <div className="flex shrink-0 items-center gap-3 font-mono">
+            <span className="text-[11px] text-gray-500">
+              Question{" "}
+              <span className="font-bold text-blue-600">
+                {currentQuestionIndex + 1}
+              </span>{" "}
+              of {totalQuestions}
+            </span>
+            <div className="h-8 w-px bg-gray-200" aria-hidden="true" />
+            <Timer examId={examTitle} durationMinutes={durationMintus} />
+          </div>
         </div>
 
-        <span className="text-xs font-mono text-gray-400">
-          {Object.keys(selectedAnswers).length} / {totalQuestions} Answered
-        </span>
-
-        <div className="h-4 overflow-hidden bg-gray-200 mt-4">
+        <div
+          className="h-2.5 overflow-hidden bg-blue-50"
+          role="progressbar"
+          aria-label="Exam progress"
+          aria-valuemin={0}
+          aria-valuemax={totalQuestions}
+          aria-valuenow={currentQuestionIndex + 1}
+        >
           <div
             className="h-full bg-blue-600 transition-all"
             style={{
@@ -95,7 +105,9 @@ export default function ExamSession({
       </header>
 
       <div className="space-y-5 font-mono rounded-xl border border-gray-200 p-6">
-        <h2 className="text-lg font-semibold text-blue-600">{currentQuestion.text}</h2>
+        <h2 className="text-lg font-semibold text-blue-600">
+          {currentQuestion.text}
+        </h2>
 
         <div className="space-y-3">
           {currentQuestion.answers.map((answer, index) => {

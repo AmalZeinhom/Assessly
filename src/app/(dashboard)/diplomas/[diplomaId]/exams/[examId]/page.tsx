@@ -48,6 +48,7 @@ export default async function ExamIdPage({ params }: ExamPageProps) {
           examTitle={currentExam?.title ?? "Exam"}
           questions={publicQuestions}
           diplomaTitle={diplomaTitle}
+          durationMintus={currentExam?.duration ?? 0}
         />
       </section>
     </DashboardPageLayout>
