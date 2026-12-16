@@ -10,6 +10,7 @@ interface DashboardLayoutProps {
   label: string;
   icon: LucideIcon;
   backHref?: string;
+  backButton?: boolean;
 }
 
 export default function DashboardPageLayout({
@@ -18,14 +19,13 @@ export default function DashboardPageLayout({
   label,
   icon,
   backHref,
+  backButton,
 }: DashboardLayoutProps) {
   return (
     <>
-      <Breadcrumbs
-        items={[{ label: label }]}
-      />
+      <Breadcrumbs items={[{ label: label }]} />
 
-      <Header title={title} icon={icon} backHref={backHref} />
+      <Header title={title} icon={icon} backHref={backHref} backButton={backButton} />
 
       <section className="mt-6">{children}</section>
     </>

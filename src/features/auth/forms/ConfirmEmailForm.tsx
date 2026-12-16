@@ -88,24 +88,24 @@ export default function ConfirmEmailForm() {
         </p>
       </div>
 
-        <Controller
-          name="code"
-          control={control}
-          render={({ field }) => (
-            <OTPInput
-              value={field.value}
-              onChange={field.onChange}
-              onBlur={field.onBlur}
-              status={errors.code ? "error" : "default"}
-              errorMessage={errors.code?.message}
-              length={6}
-              disabled={isSubmitting}
-              className="flex justify-center"
-            />
-          )}
-        />
+      <Controller
+        name="code"
+        control={control}
+        render={({ field }) => (
+          <OTPInput
+            value={field.value}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            status={errors.code ? "error" : "default"}
+            errorMessage={errors.code?.message}
+            length={6}
+            disabled={isSubmitting}
+            className="flex justify-center"
+          />
+        )}
+      />
 
-        <ResendOTP email={email} />
+      <ResendOTP email={email} />
 
       <FormError message={serverError} />
 

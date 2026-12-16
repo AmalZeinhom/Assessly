@@ -12,7 +12,7 @@ const navigationItems = [
   },
   {
     label: "Account Settings",
-    href: "/account",
+    href: "/account/profile",
     icon: UserRound,
   },
 ];
@@ -24,7 +24,7 @@ export default function SidebarNavigation() {
       {navigationItems.map((item) => {
         const Icon = item.icon;
 
-        const isActive = item.href === "/diplomas" ? pathName.startsWith("/diplomas") : pathName === item.href;
+        const isActive = item.href === "/diplomas" ? pathName.startsWith("/diplomas") : pathName.startsWith("/account");
 
         return (
           <Link

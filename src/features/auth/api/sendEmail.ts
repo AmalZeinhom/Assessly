@@ -1,3 +1,5 @@
+"use server"
+
 import { SendEmailValues } from "../schemas/sendEmail.schema";
 
 export type SendEmailResults =

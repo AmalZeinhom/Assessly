@@ -20,31 +20,33 @@ export default function ResendOTP({ email }: { email: string }) {
     `otp-resend-${email}`,
   );
   const [sending, setSending] = useState(false);
-  const [message, setMessage] = useState("");
 
   async function handleResend() {
     setSending(true);
-    setMessage("");
 
     try {
       const result = await sendEmailVerification({ email });
 
       if (!result.ok) {
-        setMessage(
+        const errorMessage =
           result.code === "NETWORK"
             ? "Check your internet connection"
-            : "Failed to resend verification code",
-        );
+            : "Failed to resend verification code";
+
+        toast.custom((t) => (
+          <Toast message={errorMessage} visible={t.visible} />
+        ));
+
         return;
       }
 
-      if (result.ok) {
-        setMessage("A new code has been sent.");
+      const successMessage = "A new code has been sent.";
 
-        toast.custom((t) => <Toast message={message} visible={t.visible} />);
+      toast.custom((t) => (
+        <Toast message={successMessage} visible={t.visible} />
+      ));
 
-        start(); // start the cooldown again
-      }
+      start(); // start the cooldown again
     } finally {
       setSending(false);
     }
