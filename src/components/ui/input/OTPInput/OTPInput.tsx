@@ -62,8 +62,8 @@ export default function OTPInput({
       isActive && hasError
         ? "border-distructive ring-2 ring-distructive/20"
         : "",
-      isFilled ? "text-foreground" : "text-grey-400",
-      disabled ? "cursor-not-allowed bg-grey-100 opacity-60" : "",
+      isFilled ? "text-foreground" : "text-gray-400",
+      disabled ? "cursor-not-allowed bg-gray-100 opacity-60" : "",
     ]
       .filter(Boolean)
       .join(" ");

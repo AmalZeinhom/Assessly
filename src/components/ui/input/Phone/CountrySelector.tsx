@@ -98,13 +98,13 @@ export default function CountrySelector({
           <Flag aria-hidden="true" className="h-4 w-6 shrink-0 rounded-sm" />
         )}
 
-        <span className="text-sm text-grey-950">{country.code}</span>
+        <span className="text-sm text-gray-950">{country.code}</span>
 
-        <span className="text-sm text-grey-950">({country.dialCode})</span>
+        <span className="text-sm text-gray-950">({country.dialCode})</span>
 
         <ChevronDown
           size={14}
-          className={`text-grey-500 transition-transform ${
+          className={`text-gray-500 transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
           aria-hidden="true"
@@ -133,7 +133,7 @@ export default function CountrySelector({
           >
             <Search
               size={16}
-              className="shrink-0 text-grey-400"
+              className="shrink-0 text-gray-400"
               aria-hidden="true"
             />
 
@@ -149,7 +149,7 @@ export default function CountrySelector({
                 w-full bg-transparent
                 text-sm text-foreground
                 outline-none
-                placeholder:text-grey-400
+                placeholder:text-gray-400
               "
             />
           </div>
@@ -173,7 +173,7 @@ export default function CountrySelector({
               <p
                 className="
                 px-3 py-6
-                text-center text-sm text-grey-500
+                text-center text-sm text-gray-500
               "
               >
                 No countries found.

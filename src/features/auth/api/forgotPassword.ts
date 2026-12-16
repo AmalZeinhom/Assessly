@@ -1,3 +1,5 @@
+'use server'
+
 import { forgotPasswordValues } from "../schemas/forgotPassword.schema";
 
 export type ForgotPasswordResults =

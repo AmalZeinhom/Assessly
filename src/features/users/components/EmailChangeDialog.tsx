@@ -8,7 +8,6 @@ import requestEmailChange from "../actions/requestEmailChange";
 import confirmEmailChange from "../actions/confirmEmailChange";
 import OTPInput from "@/components/ui/input/OTPInput/OTPInput";
 import ResendOTP from "@/features/auth/components/ResendOTP";
-import { email } from "zod";
 
 interface EmailChangeDialogProps {
   isOpen: boolean;
@@ -222,7 +221,7 @@ export default function EmailChangeDialog({
             <button
               type="submit"
               disabled={isPending || code.length !== 6}
-              className="h-11 w-full rounded-lg bg-blue-600 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-11 w-full rounded-lg bg-blue-600 font-medium text-white transition cursor-pointer hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isPending ? "Verifying..." : "Verify Email"}
             </button>

@@ -30,7 +30,7 @@ export default function Tooltip({
           {content}
 
           <TooltipPrimitive.Arrow
-            className="fill-grey-900"
+            className="fill-gray-900"
             width={10}
             height={5}
           />

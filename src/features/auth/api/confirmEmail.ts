@@ -1,3 +1,5 @@
+'use server'
+
 import { ConfirmEmailValues } from "../schemas/confirmEmail.schema";
 
 const API_URL = process.env.API_URL;
@@ -11,7 +13,7 @@ export async function confirmEmail(
 ): Promise<ConfirmEmailResulte> {
   try {
     const response = await fetch(
-      `${API_URL}/api/auth/confirm-email-verification`,
+      `${API_URL}/api/auth/confirm-email-verification`, 
       {
         method: "POST",
         headers: {

@@ -19,6 +19,7 @@ import {
 import type { UserProfile } from "@/features/users/types/profile.types";
 import updateUserProfile from "../actions/updateUserProfile";
 import EmailChangeDialog from "../components/EmailChangeDialog";
+import DeleteProfileDialog from "../components/DeleteProfileDialog";
 
 interface ProfilePageProps {
   user: UserProfile;
@@ -30,6 +31,7 @@ export default function ProfileForm({ user }: ProfilePageProps) {
   );
 
   const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const [currentEmail, setCurrentEmail] = useState(user.email);
 
@@ -69,6 +71,10 @@ export default function ProfileForm({ user }: ProfilePageProps) {
      phone: result.user.phone,
    });
   };
+
+  async function handleClose ()  {
+    setIsDeleteDialogOpen(false)
+  }
 
   return (
     <>
@@ -144,6 +150,7 @@ export default function ProfileForm({ user }: ProfilePageProps) {
         <div className="flex items-center justify-center gap-10">
           <button
             type="button"
+            onClick={() => setIsDeleteDialogOpen(true)}
             className="mt-7 h-11.5 w-full cursor-pointer bg-red-50 text-red-600 transition-all duration-300 hover:bg-red-100"
           >
             Delete My Account
@@ -165,6 +172,8 @@ export default function ProfileForm({ user }: ProfilePageProps) {
         onEmailChange={setCurrentEmail}
         onClose={() => setIsEmailDialogOpen(false)}
       />
+
+      <DeleteProfileDialog isOpen={isDeleteDialogOpen} onClose={handleClose} />
     </>
   );
 }

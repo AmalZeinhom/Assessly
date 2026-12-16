@@ -10,7 +10,7 @@ export type RegisterActionResult =
       ok: false;
       code:
         | "INVALID_INPUT"
-        | "VALIDATION_OR_VERIFICATION"
+        | "EMAIL_NOT_VERIFIED"
         | "ALREADY_REGISTERED"
         | "NETWORK"
         | "UNKNOWN";
@@ -45,7 +45,7 @@ export async function registerAction(
   if (!response.ok) {
     switch (response.status) {
       case 400:
-        return { ok: false, code: "VALIDATION_OR_VERIFICATION" };
+        return { ok: false, code: "EMAIL_NOT_VERIFIED" };
       case 409:
         return { ok: false, code: "ALREADY_REGISTERED" };
       default:

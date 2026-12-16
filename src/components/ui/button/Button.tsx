@@ -5,13 +5,13 @@ import type { ButtonProps, ButtonSize, ButtonVariant } from "./button.types";
 const variants: Record<ButtonVariant, string> = {
   default: "bg-blue-600 text-white hover:bg-blue-700",
 
-  secondary: "bg-grey-200 text-grey-900 hover:bg-grey-200",
+  secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
 
-  distructive: "bg-distructive text-white hover:bg-red-600",
+  distructive: "bg-distructive text-white hover:bg-red-800",
 
-  outline: "border border-grey-300 bg-surface text-foreground hover:bg-grey-50",
+  outline: "border border-gray-300 bg-surface text-foreground hover:bg-gray-50",
 
-  ghost: "bg-transparent text-foreground hover:bg-grey-100",
+  ghost: "bg-transparent text-foreground hover:bg-gray-100",
 
   icon: "bg-blue-600 text-white hover:bg-blue-700",
 

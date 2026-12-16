@@ -1,3 +1,5 @@
+'use server'
+
 import { ResetPasswordValues } from "../schemas/resetPassword.schema";
 
 export type ResetPasswordResults =

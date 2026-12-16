@@ -24,7 +24,7 @@ export default function PasswordInput({ ...props }: PasswordInputProps) {
           aria-pressed={isPasswordVisible}
           className="
             inline-flex items-center justify-center
-            text-grey-500
+            text-gray-500
             transition-colors
             hover:text-foreground
             focus-visible:outline-none

@@ -22,7 +22,7 @@ export default function CountryOptions({
         rounded-md px-3 py-2
         text-left
         transition-colors
-        hover:bg-grey-100
+        hover:bg-gray-100
         focus-visible:outline-none
         focus-visible:ring-2
         focus-visible:ring-primary
@@ -40,7 +40,7 @@ export default function CountryOptions({
         {country.name}
       </span>
 
-      <span className="text-xs text-grey-500">{country.code}</span>
+      <span className="text-xs text-gray-500">{country.code}</span>
 
       <span className="text-sm font-medium text-foreground">
         {country.dialCode}
