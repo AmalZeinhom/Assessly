@@ -1,7 +1,7 @@
-import React from 'react'
+import ChangePasswordForm from "@/features/users/forms/changePassword.form";
 
 export default function ChangePassword() {
   return (
-    <div>ChangePassword</div>
+    <ChangePasswordForm />
   )
 }

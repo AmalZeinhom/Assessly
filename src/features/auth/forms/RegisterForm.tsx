@@ -33,8 +33,7 @@ const ERROR_MESSAGES: Record<
   string
 > = {
   INVALID_INPUT: "Please check your information and try again.",
-  VALIDATION_OR_VERIFICATION:
-    "Some of your details are invalid. Please review them.",
+  EMAIL_NOT_VERIFIED: "Your email is not verified. Please verify your email first.",
   ALREADY_REGISTERED: "An account with these details already exists.",
   NETWORK: "Can't reach the server. Check your connection.",
   UNKNOWN: "Something went wrong. Please try again.",
@@ -84,7 +83,7 @@ export default function RegisterForm({ verifiedEmail }: RegisterFormProps) {
     if (!result.ok) {
       if (
         result.code === "ALREADY_REGISTERED" ||
-        result.code === "VALIDATION_OR_VERIFICATION"
+        result.code === "EMAIL_NOT_VERIFIED"
       ) {
         setStep(1);
       }
