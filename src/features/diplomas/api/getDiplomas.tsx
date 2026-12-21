@@ -32,6 +32,13 @@ export async function getDiplomas({
       };
     }
 
+    if (!API_URL) {
+      return {
+        ok: false,
+        message: "API URL is not configured.",
+      };
+    }
+
     const params = new URLSearchParams({
       page: String(page),
       limit: String(limit),

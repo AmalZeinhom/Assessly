@@ -24,7 +24,11 @@ export default function SidebarNavigation() {
       {navigationItems.map((item) => {
         const Icon = item.icon;
 
-        const isActive = item.href === "/diplomas" ? pathName.startsWith("/diplomas") : pathName.startsWith("/account");
+        // pathName.startsWith means that if the current path starts with the href of the navigation item, it will be considered active. This is useful for highlighting the active navigation item in the sidebar.
+        const isActive =
+          item.href === "/diplomas"
+            ? pathName.startsWith("/diplomas")
+            : pathName.startsWith("/account");
 
         return (
           <Link

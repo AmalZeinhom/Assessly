@@ -7,15 +7,20 @@ export type ForgotPasswordResults =
   | { ok: false; code: "NETWORK" | "UNKNOWN" };
 
 const API_URL = process.env.API_URL;
+const APP_URL = process.env.APP_URL;
 
 export async function forgotPassword(
   values: forgotPasswordValues,
 ): Promise<ForgotPasswordResults> {
 
+  if (!API_URL || !APP_URL) {
+    return { ok: false, code: "UNKNOWN" };
+  }
+
   const payload = {
     email: values.email,
-    redirectUrl: `${window.location.origin}/reset-password`
-  }
+    redirectUrl: `${APP_URL}/reset-password`,
+  };
 
   try {
     const response = await fetch(`${API_URL}/api/auth/forgot-password`, {

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { DiplomaDetailsResponse } from "../types/diploma.types";
 
+
 const API_URL = process.env.API_URL;
 
 export default async function getDiplomaById(
@@ -17,13 +18,24 @@ export default async function getDiplomaById(
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
+      "Content-Type" : "application/json" 
     },
     cache: "no-store",
   });
 
-  if (!response.ok) {
-    throw new Error(`Failed to fetch diploma: ${response.status}`);
-  }
+  const result = await response.json();
 
-  return response.json();
+if (!response.ok) {
+  console.error("Get Diploma API Error:", {
+    status: response.status,
+    result,
+    requestedId: id,
+  });
+
+   throw new Error(
+    result.message || `Failed to fetch diploma: ${response.status}`,
+  );
+}
+
+return result;
 }
