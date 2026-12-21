@@ -1,3 +1,4 @@
+import AdminBreadcrumbs from "@/features/admin/components/AdminBreadcrumbs";
 import AdminSidebar from "@/features/admin/components/AdminSidebar";
 // import { getCurrentUser } from "@/features/dashboard/api/getCurrentUser";
 // import { redirect } from "next/navigation";
@@ -22,7 +23,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
       <AdminSidebar />
 
       <main className="min-w-0 bg-gray-50">
-        {/* <AdminBreadcrumbs /> */}
+        <AdminBreadcrumbs />
         {children}
       </main>
     </div>

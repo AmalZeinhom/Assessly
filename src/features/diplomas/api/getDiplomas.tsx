@@ -19,6 +19,7 @@ export async function getDiplomas({
   sortOrder,
   immutable,
   search,
+  
   // GetDiplomaParams = {} => the curly braces presents a default value for the parameter. you can call the function without passing any arguments.
 }: GetDiplomaParams = {}): Promise<GetDiplomasResult> {
   try {

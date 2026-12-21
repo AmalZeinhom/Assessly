@@ -14,14 +14,25 @@ const breadcrumbLabels: Record<string, string> = {
 
 interface AdminBreadcrumbsProps {
   currentLabel?: string;
+  diplomaTitle?: string;
 }
 
 export default function AdminBreadcrumbs({
   currentLabel,
+  diplomaTitle,
 }: AdminBreadcrumbsProps) {
   const pathname = usePathname();
 
   const segments = pathname.split("/").filter(Boolean);
+
+  if (
+    currentLabel === undefined &&
+    segments[0] === "diplomasList" &&
+    (segments.length === 2 ||
+      (segments.length === 3 && segments[2] === "edit"))
+  ) {
+    return null;
+  }
 
   const items = segments.map((segment, index) => {
     const isLast = index === segments.length - 1;
@@ -30,6 +41,8 @@ export default function AdminBreadcrumbs({
       label:
         isLast && currentLabel
           ? currentLabel
+          : index === 1 && segments[0] === "diplomasList" && diplomaTitle
+            ? diplomaTitle
           : (breadcrumbLabels[segment] ?? segment),
       href: isLast ? undefined : `/${segments.slice(0, index + 1).join("/")}`,
     };

@@ -13,7 +13,9 @@ interface DiplomaActionsProps {
   diplomaId: string;
 }
 
-export default function DiplomaActions({ diplomaId }: DiplomaActionsProps) {
+export default function DiplomaActions({
+  diplomaId,
+}: DiplomaActionsProps) {
   const router = useRouter();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);

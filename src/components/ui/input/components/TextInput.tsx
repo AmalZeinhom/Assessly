@@ -60,7 +60,6 @@ export default function TextInput({
           aria-describedby={describedBy}
           className={`
           w-full
-          rounded-none
           border
           bg-surface
           px-3
