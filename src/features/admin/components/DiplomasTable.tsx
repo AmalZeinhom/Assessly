@@ -90,7 +90,7 @@ export default function DiplomasTable({
                   </div>
                 </td>
 
-                <td className="px-4 py-3">
+                <td className="px-3 py-3">
                   <p className="line-clamp-2 text-sm font-medium text-gray-800">
                     {diploma.title}
                   </p>
@@ -99,7 +99,7 @@ export default function DiplomasTable({
                 <td className="px-4 py-3">
                   <p
                     title={diploma.description}
-                    className="line-clamp-3 text-sm leading-5 text-gray-500"
+                    className="line-clamp-3 text-xs leading-5 text-gray-500"
                   >
                     {diploma.description}
                   </p>

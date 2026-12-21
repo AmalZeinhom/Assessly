@@ -1,7 +1,7 @@
-import AddDiplomaForm from "@/features/diplomas/components/AddDiplomaForm";
+import DiplomaForm from "@/features/diplomas/components/DiplomaForm";
 
 export default function AddNewDiploma() {
   return (
-    <AddDiplomaForm />
+    <DiplomaForm mode="create" />
   )
 }

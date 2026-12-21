@@ -3,18 +3,29 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Save, X } from "lucide-react";
+import { ArrowLeft, Save, X } from "lucide-react";
 import ImageUpload from "@/components/ui/image/ImageUpload";
 import { uploadDiplomaImage } from "../actions/uploadDiplomaImage";
 import { createDiploma } from "../actions/createDiploma";
 import TextInput from "@/components/ui/input/components/TextInput";
 import TextArea from "@/components/ui/input/Textarea/Textarea";
+import { Diploma } from "../types/diploma.types";
+import { updateDiploma } from "../actions/updateDiploma";
 
-export default function AddDiplomaForm() {
+interface DiplomaFormProps {
+  mode: "create" | "edit";
+  initialData?: Diploma;
+}
+
+export default function DiplomaForm({ mode, initialData }: DiplomaFormProps) {
   const router = useRouter();
 
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const isEdit = mode === "edit";
+
+  const [title, setTitle] = useState(initialData?.title ?? "");
+  const [description, setDescription] = useState(
+    initialData?.description ?? "",
+  );
   const [image, setImage] = useState<File | null>(null);
 
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string | null>(null);
@@ -34,7 +45,7 @@ export default function AddDiplomaForm() {
       return;
     }
 
-    if (!image) {
+    if (!isEdit && !image) {
       setImageError("Please select a diploma image.");
       return;
     }
@@ -42,36 +53,57 @@ export default function AddDiplomaForm() {
     setIsSubmitting(true);
 
     try {
-      let imageUrl = uploadedImageUrl;
+      // Keep the existing image URL when editing without a new image.
+      let imageUrl = initialData?.image ?? "";
 
-      // Step 1: Upload image if it hasn't been uploaded yet.
-      if (!imageUrl) {
-        const uploadResult = await uploadDiplomaImage(image);
+      // Upload only when the user selects a new image.
+      if (image) {
+        imageUrl = uploadedImageUrl ?? "";
 
-        if (!uploadResult.ok) {
-          setError(uploadResult.message);
-          return;
+        if (!imageUrl) {
+          const uploadResult = await uploadDiplomaImage(image);
+
+          if (!uploadResult.ok) {
+            setError(uploadResult.message);
+            return;
+          }
+
+          imageUrl = uploadResult.url;
+          setUploadedImageUrl(imageUrl);
         }
-
-        imageUrl = uploadResult.url;
-        setUploadedImageUrl(imageUrl);
       }
 
-      // Step 2: Create diploma using the uploaded image URL.
-      const createResult = await createDiploma({
+      const payload = {
         title,
         description,
         image: imageUrl,
-      });
+      };
 
-      if (!createResult.ok) {
-        setError(createResult.message);
-        return;
+      if (isEdit) {
+        if (!initialData) {
+          setError("Diploma data is missing.");
+          return;
+        }
+
+        const result = await updateDiploma(initialData.id, payload);
+
+        if (!result.ok) {
+          setError(result.message);
+          return;
+        }
+      } else {
+        const result = await createDiploma(payload);
+
+        if (!result.ok) {
+          setError(result.message);
+          return;
+        }
       }
 
       router.push("/diplomasList");
       router.refresh();
-    } catch {
+    } catch (error) {
+      console.error("Diploma Form Error:", error);
       setError("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -88,13 +120,23 @@ export default function AddDiplomaForm() {
   return (
     <section className="min-h-screen bg-gray-50 p-5">
       <div className="mx-auto max-w-4xl space-y-6">
+        <Link
+          href="/diplomasList"
+          className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-blue-600"
+        >
+          <ArrowLeft size={16} />
+          Back to Diplomas
+        </Link>
+
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">
-            Add New Diploma
+            {mode === "create" ? "Add New Diploma" : "Edit Diploma"}
           </h1>
 
           <p className="mt-1 text-sm text-gray-500">
-            Add the diploma information and upload its cover image.
+            {mode === "create"
+              ? " Add the diploma information and upload its cover image."
+              : "Edit diploma information"}
           </p>
         </div>
 
@@ -104,9 +146,9 @@ export default function AddDiplomaForm() {
           className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
         >
           <ImageUpload
-            value={image}
             onChange={handleImageChange}
             label="Diploma Image"
+            initialImage={mode === "edit" ? initialData?.image : undefined}
             error={imageError}
           />
 
@@ -157,7 +199,11 @@ export default function AddDiplomaForm() {
               className="inline-flex items-center gap-2 cursor-pointer rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Save size={17} />
-              {isSubmitting ? "Saving..." : "Save Diploma"}
+              {isSubmitting
+                ? "Saving..."
+                : mode === "create"
+                  ? "Save Diploma"
+                  : "Save Changes"}
             </button>
           </div>
         </form>

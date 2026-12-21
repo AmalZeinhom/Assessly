@@ -5,21 +5,33 @@ import { ImagePlus, Upload, X } from "lucide-react";
 import Image from "next/image";
 
 interface ImageUploadProps {
-  value: File | null;
   onChange: (file: File | null) => void;
   label?: string;
   error?: string;
+  initialImage?: string;
 }
 
 export default function ImageUpload({
   onChange,
   label = "Upload Image",
   error,
+  initialImage,
 }: ImageUploadProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const previewRef = useRef<string | null>(null);
+  const [isInitialImageRemoved, setIsInitialImageRemoved] = useState(false);
+
+  const imagePreview =
+    preview ?? (!isInitialImageRemoved ? initialImage : null);
+
+    console.log("ImageUpload debug:", {
+      initialImage,
+      preview,
+      isInitialImageRemoved,
+      imagePreview,
+    });
 
   function handleFileChange(file: File | null) {
     if (previewRef.current) {
@@ -31,8 +43,10 @@ export default function ImageUpload({
       const url = URL.createObjectURL(file);
       previewRef.current = url;
       setPreview(url);
+      setIsInitialImageRemoved(false);
     } else {
       setPreview(null);
+      setIsInitialImageRemoved(true);
     }
 
     onChange(file);
@@ -75,13 +89,14 @@ export default function ImageUpload({
         }}
       />
 
-      {preview ? (
+      {imagePreview ? (
         <div className="relative h-64 w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
           <Image
-            src={preview}
-            alt="Selected image preview"
+            src={imagePreview}
+            alt="Diploma cover preview"
             fill
-            className="h-full w-full object-contain"
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-contain"
           />
 
           <button
