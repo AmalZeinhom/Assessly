@@ -1,8 +1,7 @@
+import Pagination from "@/components/ui/pagination/Pagination";
 import DiplomasFilters from "@/features/admin/components/DiplomasFilter";
-import DiplomasPaginatinon from "@/features/admin/components/DiplomasPaginatinon";
 import DiplomasTable from "@/features/admin/components/DiplomasTable";
 import { getDiplomas } from "@/features/diplomas/api/getDiplomas";
-
 
 interface DiplomasPageProps {
   searchParams: Promise<{
@@ -30,6 +29,7 @@ export default async function DiplomasList({
       : query.immutable === "false"
         ? false
         : undefined;
+
   const immutableValue = immutable === undefined ? "" : String(immutable);
 
   const sortBy =
@@ -59,18 +59,25 @@ export default async function DiplomasList({
     );
   }
 
+  const { data: diplomas, metadata } = result;
+
   return (
     <section className="min-h-screen bg-gray-50">
       <div className="sticky top-0 z-30 border-b border-gray-200 bg-white px-5 py-3">
-        <DiplomasPaginatinon
-          page={result.metadata.page}
-          totalPages={result.metadata.totalPages}
-          total={result.metadata.total}
-          limit={result.metadata.limit}
-          search={search}
-          immutable={query.immutable}
-          sortBy={sortBy}
-          sortOrder={sortOrder}
+        <Pagination
+          basePath="/diplomasList"
+          page={metadata.page}
+          totalPages={metadata.totalPages}
+          total={metadata.total}
+          limit={metadata.limit}
+          searchParams={{
+            search,
+            immutable: immutableValue,
+            sortBy,
+            sortOrder,
+          }}
+          actionHref="/diplomasList/new"
+          actionLabel="+ Add New Diploma"
         />
       </div>
 
@@ -83,11 +90,11 @@ export default async function DiplomasList({
         />
 
         <DiplomasTable
-          diplomas={result.data}
+          diplomas={diplomas}
           sortBy={sortBy}
           sortOrder={sortOrder}
           search={search}
-          immutable={query.immutable}
+          immutable={immutableValue}
         />
       </div>
     </section>

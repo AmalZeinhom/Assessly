@@ -1,3 +1,6 @@
+export type ExamSortBy = "title" | "createdAt" | "questions";
+export type SortOrder = "asc" | "desc";
+
 export interface Exam {
   id: string;
   title: string;
@@ -9,7 +12,7 @@ export interface Exam {
   diploma: {
     id: string;
     title: string;
-  };
+  } | null;
   immutable: boolean;
   createdAt: string;
   updatedAt: string;
@@ -32,12 +35,31 @@ export interface ExamsResponse {
   message?: string;
 }
 
-export interface GetExamsParams {
+export interface ExamDetailsResponse {
+  status: boolean;
+  code: number;
+  payload: {
+    exam: Exam;
+  };
+  message?: string;
+}
+
+export interface UpdateExamPayload {
+  title: string;
+  description: string;
+  image: string;
+  duration: number;
   diplomaId: string;
+}
+
+export type CreateExamPayload = UpdateExamPayload;
+
+export interface GetExamsParams {
+  diplomaId?: string;
   immutable?: boolean;
   page?: number;
   limit?: number;
-  sortBy?: "title" | "createdAt" | "questions";
-  sortOrder?: "asc" | "desc";
+  sortBy?: ExamSortBy;
+  sortOrder?: SortOrder;
   search?: string;
 }

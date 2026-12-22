@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { User } from "../types/user.types";
+import type { User } from "../types/user.types";
 
 interface ProfileResponse {
   payload: {

@@ -1,7 +1,7 @@
 import AdminBreadcrumbs from "@/features/admin/components/AdminBreadcrumbs";
 import AdminSidebar from "@/features/admin/components/AdminSidebar";
-// import { getCurrentUser } from "@/features/dashboard/api/getCurrentUser";
-// import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/features/dashboard/api/getCurrentUser";
+import { redirect } from "next/navigation";
 import { ReactNode } from "react";
 
 interface AdminLayoutProps {
@@ -9,15 +9,15 @@ interface AdminLayoutProps {
 }
 
 export default async function AdminLayout({ children }: AdminLayoutProps) {
-  //  const user = await getCurrentUser();
+   const user = await getCurrentUser();
 
-  //  if (!user) {
-  //    redirect("/login");
-  //  }
+   if (!user) {
+     redirect("/login");
+   }
 
-  //  if (user.role !== "ADMIN" || user.role === "SUPER_ADMIN") {
-  //    redirect("/dashboard");
-  //  }
+   if (user.role !== "ADMIN" && user.role !== "SUPER_ADMIN") {
+     redirect("/dashboard");
+   }
   return (
     <div className="grid min-h-screen grid-cols-[244px_minmax(0,1fr)]">
       <AdminSidebar />

@@ -8,18 +8,19 @@ const breadcrumbLabels: Record<string, string> = {
   examsList: "Exams",
   accountSettings: "Account Settings",
   auditLog: "Audit Log",
-  new: "Add New Diploma",
   edit: "Edit Diploma",
 };
 
 interface AdminBreadcrumbsProps {
   currentLabel?: string;
   diplomaTitle?: string;
+  examTitle?: string;
 }
 
 export default function AdminBreadcrumbs({
   currentLabel,
   diplomaTitle,
+  examTitle,
 }: AdminBreadcrumbsProps) {
   const pathname = usePathname();
 
@@ -27,23 +28,32 @@ export default function AdminBreadcrumbs({
 
   if (
     currentLabel === undefined &&
-    segments[0] === "diplomasList" &&
-    (segments.length === 2 ||
-      (segments.length === 3 && segments[2] === "edit"))
+    ((segments[0] === "diplomasList" &&
+      (segments.length === 2 ||
+        (segments.length === 3 && segments[2] === "edit"))) ||
+    (segments[0] === "examsList" &&
+      (segments.length === 2 ||
+        (segments.length === 3 && segments[2] === "edit"))))
   ) {
     return null;
   }
 
   const items = segments.map((segment, index) => {
     const isLast = index === segments.length - 1;
+    let label = breadcrumbLabels[segment] ?? segment;
+
+    if (isLast && currentLabel) {
+      label = currentLabel;
+    } else if (isLast && segment === "new") {
+      label = segments[0] === "examsList" ? "Add New Exam" : "Add New Diploma";
+    } else if (index === 1 && segments[0] === "diplomasList" && diplomaTitle) {
+      label = diplomaTitle;
+    } else if (index === 1 && segments[0] === "examsList" && examTitle) {
+      label = examTitle;
+    }
 
     return {
-      label:
-        isLast && currentLabel
-          ? currentLabel
-          : index === 1 && segments[0] === "diplomasList" && diplomaTitle
-            ? diplomaTitle
-          : (breadcrumbLabels[segment] ?? segment),
+      label,
       href: isLast ? undefined : `/${segments.slice(0, index + 1).join("/")}`,
     };
   });
