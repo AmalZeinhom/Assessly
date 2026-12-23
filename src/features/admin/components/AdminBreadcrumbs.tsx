@@ -8,7 +8,6 @@ const breadcrumbLabels: Record<string, string> = {
   examsList: "Exams",
   accountSettings: "Account Settings",
   auditLog: "Audit Log",
-  questions: "Questions",
   edit: "Edit Diploma",
 };
 
@@ -47,8 +46,12 @@ export default function AdminBreadcrumbs({
     return null;
   }
 
-  const items = segments.map((segment, index) => {
-    const isLast = index === segments.length - 1;
+  const visibleSegments = segments
+    .map((segment, index) => ({ segment, index }))
+    .filter(({ segment }) => segment !== "questions");
+
+  const items = visibleSegments.map(({ segment, index }, breadcrumbIndex) => {
+    const isLast = breadcrumbIndex === visibleSegments.length - 1;
     let label = breadcrumbLabels[segment] ?? segment;
 
     if (isLast && currentLabel) {

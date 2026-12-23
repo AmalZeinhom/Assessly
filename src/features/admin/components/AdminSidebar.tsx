@@ -14,7 +14,16 @@ export default async function AdminSidebar() {
 
       <AdminNavigation />
 
-      <div className="mt-auto">{user && <UserProfile user={user} />}</div>
+      <div className="mt-auto">
+        {user && (
+          <UserProfile
+            user={user}
+            accountHref="/accountSettings"
+            applicationHref="/examsList"
+            variant="dark"
+          />
+        )}
+      </div>
     </aside>
   );
 }

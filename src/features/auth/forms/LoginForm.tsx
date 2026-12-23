@@ -49,7 +49,7 @@ export default function LoginForm() {
       return;
     }
 
-    router.replace("/diplomas");
+    router.replace(result.role === "USER" ? "/diplomas" : "/diplomasList");
   }
 
   return (
