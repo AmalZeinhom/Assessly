@@ -15,11 +15,13 @@ import {
 import {
   createQuestion,
   createQuestionsBulk,
+  updateQuestion,
 } from "../actions/createQuestion";
 import type {
   CreateAnswerInput,
   CreateQuestionInput,
 } from "../types/createQuestion.types";
+import type { QuestionDetails } from "../types/questionId.types";
 
 interface DraftAnswer extends CreateAnswerInput {
   id: string;
@@ -34,21 +36,36 @@ interface QuestionDraft {
   answerError: string;
 }
 
-interface CreateQuestionFormProps {
-  examId: string;
-  examTitle: string;
-}
+type CreateQuestionFormProps =
+  | {
+      mode?: "create";
+      examId: string;
+      examTitle: string;
+    }
+  | {
+      mode: "edit";
+      examId: string;
+      examTitle: string;
+      questionId: string;
+      initialQuestion: QuestionDetails;
+    };
 
 interface QuestionAnswersProps {
   draft: QuestionDraft;
   questionNumber: number;
   isBulk: boolean;
+  isEditing: boolean;
   isSubmitting: boolean;
   onStartAddingAnswer: (questionId: string) => void;
   onCancelAddingAnswer: (questionId: string) => void;
   onPendingAnswerChange: (questionId: string, text: string) => void;
   onAddAnswer: (questionId: string) => void;
   onRemoveAnswer: (questionId: string, answerId: string) => void;
+  onAnswerTextChange: (
+    questionId: string,
+    answerId: string,
+    text: string,
+  ) => void;
   onMarkCorrect: (questionId: string, answerId: string) => void;
 }
 
@@ -69,12 +86,14 @@ function QuestionAnswers({
   draft,
   questionNumber,
   isBulk,
+  isEditing,
   isSubmitting,
   onStartAddingAnswer,
   onCancelAddingAnswer,
   onPendingAnswerChange,
   onAddAnswer,
   onRemoveAnswer,
+  onAnswerTextChange,
   onMarkCorrect,
 }: QuestionAnswersProps) {
   return (
@@ -106,7 +125,7 @@ function QuestionAnswers({
         </p>
       ) : (
         <ul className="divide-y divide-gray-100">
-          {draft.answers.map((answer) => (
+          {draft.answers.map((answer, index) => (
             <li
               key={answer.id}
               className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2"
@@ -121,9 +140,25 @@ function QuestionAnswers({
                 <Trash2 size={15} />
               </button>
 
-              <span className="min-w-0 break-words text-sm text-gray-700">
-                {answer.text}
-              </span>
+              {isEditing ? (
+                <input
+                  aria-label={`Answer ${index + 1} for question ${questionNumber}`}
+                  value={answer.text}
+                  disabled={isSubmitting}
+                  onChange={(event) =>
+                    onAnswerTextChange(
+                      draft.id,
+                      answer.id,
+                      event.target.value,
+                    )
+                  }
+                  className="min-w-0 rounded border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100"
+                />
+              ) : (
+                <span className="min-w-0 break-words text-sm text-gray-700">
+                  {answer.text}
+                </span>
+              )}
 
               {answer.isCorrect ? (
                 <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-emerald-600">
@@ -201,16 +236,26 @@ function QuestionAnswers({
   );
 }
 
-export default function CreateQuestionForm({
-  examId,
-  examTitle,
-}: CreateQuestionFormProps) {
+export default function CreateQuestionForm(props: CreateQuestionFormProps) {
+  const { examId, examTitle } = props;
+  const isEditing = props.mode === "edit";
+  const initialQuestion = isEditing ? props.initialQuestion : undefined;
   const router = useRouter();
-  const nextDraftId = useRef(1);
-  const [questions, setQuestions] = useState<QuestionDraft[]>([
-    createQuestionDraft("question-0"),
+  const nextDraftId = useRef(initialQuestion?.answers.length ?? 1);
+  const [questions, setQuestions] = useState<QuestionDraft[]>(() => [
+    initialQuestion
+      ? {
+          ...createQuestionDraft("question-0"),
+          text: initialQuestion.text,
+          answers: initialQuestion.answers.map((answer, index) => ({
+            id: `answer-${index}`,
+            text: answer.text,
+            isCorrect: answer.isCorrect,
+          })),
+        }
+      : createQuestionDraft("question-0"),
   ]);
-  const [mode, setMode] = useState<"single" | "bulk">("single");
+  const [entryMode, setEntryMode] = useState<"single" | "bulk">("single");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -298,6 +343,19 @@ export default function CreateQuestionForm({
     }));
   }
 
+  function changeAnswerText(
+    questionId: string,
+    answerId: string,
+    text: string,
+  ) {
+    updateDraft(questionId, (draft) => ({
+      ...draft,
+      answers: draft.answers.map((answer) =>
+        answer.id === answerId ? { ...answer, text } : answer,
+      ),
+    }));
+  }
+
   function validateDrafts(): string | null {
     if (!questions.length) return "Add at least one question.";
 
@@ -311,9 +369,9 @@ export default function CreateQuestionForm({
         return `Add or cancel the pending answer for question ${questionNumber}.`;
       }
 
-      const minimumAnswers = mode === "bulk" ? 2 : 1;
+      const minimumAnswers = entryMode === "bulk" ? 2 : 1;
       if (question.answers.length < minimumAnswers) {
-        return mode === "bulk"
+        return entryMode === "bulk"
           ? `Question ${questionNumber} needs at least two answers.`
           : "Add at least one answer.";
       }
@@ -355,9 +413,11 @@ export default function CreateQuestionForm({
     setIsSubmitting(true);
     try {
       const result =
-        mode === "single"
-          ? await createQuestion(examId, payload[0])
-          : await createQuestionsBulk(examId, { questions: payload });
+        props.mode === "edit"
+          ? await updateQuestion(props.questionId, payload[0])
+          : entryMode === "single"
+            ? await createQuestion(examId, payload[0])
+            : await createQuestionsBulk(examId, { questions: payload });
 
       if (!result.ok) {
         setError(result.message);
@@ -374,6 +434,14 @@ export default function CreateQuestionForm({
     }
   }
 
+  const submitLabel = isSubmitting
+    ? "Saving..."
+    : isEditing
+      ? "Save Changes"
+      : entryMode === "bulk"
+        ? "Save Questions"
+        : "Save";
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -382,27 +450,36 @@ export default function CreateQuestionForm({
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled={isSubmitting || (mode === "bulk" && questions.length > 1)}
-            title={
-              mode === "bulk" && questions.length > 1
-                ? "Remove extra questions before switching to single mode."
-                : undefined
-            }
-            onClick={() => {
-              setMode((current) => (current === "single" ? "bulk" : "single"));
-              setError("");
-            }}
-            className={`inline-flex items-center gap-2 rounded px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
-              mode === "bulk"
-                ? "bg-blue-600 text-white hover:bg-blue-700"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
-          >
-            <ListPlus size={15} />
-            {mode === "single" ? "Bulk Add Mode" : "Single Question Mode"}
-          </button>
+          {!isEditing && (
+            <button
+              type="button"
+              disabled={
+                isSubmitting ||
+                (entryMode === "bulk" && questions.length > 1)
+              }
+              title={
+                entryMode === "bulk" && questions.length > 1
+                  ? "Remove extra questions before switching to single mode."
+                  : undefined
+              }
+              onClick={() => {
+                setEntryMode((current) =>
+                  current === "single" ? "bulk" : "single",
+                );
+                setError("");
+              }}
+              className={`inline-flex items-center gap-2 rounded px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                entryMode === "bulk"
+                  ? "bg-blue-600 text-white hover:bg-blue-700"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
+            >
+              <ListPlus size={15} />
+              {entryMode === "single"
+                ? "Bulk Add Mode"
+                : "Single Question Mode"}
+            </button>
+          )}
 
           <div className="flex items-center gap-2">
             <Link
@@ -421,11 +498,7 @@ export default function CreateQuestionForm({
               className="inline-flex items-center gap-2 rounded bg-emerald-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Save size={15} />
-              {isSubmitting
-                ? "Saving..."
-                : mode === "bulk"
-                  ? "Save Questions"
-                  : "Save"}
+              {submitLabel}
             </button>
           </div>
         </div>
@@ -455,12 +528,12 @@ export default function CreateQuestionForm({
               <div
                 key={question.id}
                 className={
-                  mode === "bulk"
+                  entryMode === "bulk"
                     ? "space-y-3 rounded-lg border border-gray-200 p-4"
                     : "space-y-1.5"
                 }
               >
-                {mode === "bulk" && (
+                {entryMode === "bulk" && (
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-semibold text-gray-800">
                       Question {index + 1}
@@ -502,7 +575,7 @@ export default function CreateQuestionForm({
               </div>
             ))}
 
-            {mode === "bulk" && (
+            {entryMode === "bulk" && (
               <button
                 type="button"
                 disabled={isSubmitting}
@@ -522,7 +595,8 @@ export default function CreateQuestionForm({
               key={question.id}
               draft={question}
               questionNumber={index + 1}
-              isBulk={mode === "bulk"}
+              isBulk={entryMode === "bulk"}
+              isEditing={isEditing}
               isSubmitting={isSubmitting}
               onStartAddingAnswer={(questionId) =>
                 updateDraft(questionId, (draft) => ({
@@ -548,6 +622,7 @@ export default function CreateQuestionForm({
               }
               onAddAnswer={addAnswer}
               onRemoveAnswer={removeAnswer}
+              onAnswerTextChange={changeAnswerText}
               onMarkCorrect={markCorrect}
             />
           ))}

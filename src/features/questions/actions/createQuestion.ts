@@ -7,6 +7,7 @@ import type {
 } from "../types/createQuestion.types";
 
 const API_URL = process.env.API_URL;
+const MAX_ANSWERS = 4;
 
 export type CreateQuestionResult = { ok: true } | { ok: false; message: string };
 
@@ -32,6 +33,9 @@ function validateQuestion(
       : "Each bulk question needs at least two answers.";
   }
 
+  if (question.answers.length > MAX_ANSWERS) {
+    return "A question cannot have more than four answers.";
+  }
 
   if (
     question.answers.some(
@@ -42,6 +46,14 @@ function validateQuestion(
     )
   ) {
     return "Complete each answer with its correct-answer selection.";
+  }
+
+  if (question.answers.some((answer) => !answer.text.trim())) {
+    return "Complete or remove each answer before saving.";
+  }
+
+  if (question.answers.filter((answer) => answer.isCorrect).length !== 1) {
+    return "Choose exactly one correct answer for each question.";
   }
 
   return null;
@@ -61,10 +73,11 @@ function getErrorMessage(body: unknown): string | null {
   return null;
 }
 
-async function postQuestions(
-  examId: string,
-  endpoint: string,
+async function submitQuestionRequest(
+  path: string,
+  method: "POST" | "PUT",
   body: CreateQuestionInput | CreateQuestionsBulkInput,
+  failureMessage: string,
 ): Promise<CreateQuestionResult> {
   if (!API_URL) {
     return { ok: false, message: "Server configuration error." };
@@ -81,33 +94,31 @@ async function postQuestions(
   }
 
   try {
-    const response = await fetch(
-      `${API_URL}/api/questions/exam/${encodeURIComponent(examId)}${endpoint}`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(body),
-        cache: "no-store",
+    const response = await fetch(`${API_URL}${path}`, {
+      method,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
       },
-    );
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
 
     if (!response.ok) {
       let responseBody: unknown = null;
       try {
         responseBody = await response.json();
       } catch {
-        return { ok: false, message: "Something went wrong, please try again later." };
+        return {
+          ok: false,
+          message: "Something went wrong, please try again later.",
+        };
       }
 
       return {
         ok: false,
-        message:
-          getErrorMessage(responseBody) ??
-          "Failed to create question. Please try again.",
+        message: getErrorMessage(responseBody) ?? failureMessage,
       };
     }
 
@@ -130,13 +141,18 @@ export async function createQuestion(
     return { ok: false, message: validationError };
   }
 
-  return postQuestions(examId, "", {
-    text: question.text.trim(),
-    answers: question.answers.map((answer) => ({
-      text: answer.text.trim(),
-      isCorrect: answer.isCorrect,
-    })),
-  });
+  return submitQuestionRequest(
+    `/api/questions/exam/${encodeURIComponent(examId)}`,
+    "POST",
+    {
+      text: question.text.trim(),
+      answers: question.answers.map((answer) => ({
+        text: answer.text.trim(),
+        isCorrect: answer.isCorrect,
+      })),
+    },
+    "Failed to create question. Please try again.",
+  );
 }
 
 export async function createQuestionsBulk(
@@ -154,13 +170,41 @@ export async function createQuestionsBulk(
     }
   }
 
-  return postQuestions(examId, "/bulk", {
-    questions: input.questions.map((question) => ({
+  return submitQuestionRequest(
+    `/api/questions/exam/${encodeURIComponent(examId)}/bulk`,
+    "POST",
+    {
+      questions: input.questions.map((question) => ({
+        text: question.text.trim(),
+        answers: question.answers.map((answer) => ({
+          text: answer.text.trim(),
+          isCorrect: answer.isCorrect,
+        })),
+      })),
+    },
+    "Failed to create questions. Please try again.",
+  );
+}
+
+export async function updateQuestion(
+  questionId: string,
+  question: CreateQuestionInput,
+): Promise<CreateQuestionResult> {
+  const validationError = validateQuestion(question, 1);
+  if (validationError) {
+    return { ok: false, message: validationError };
+  }
+
+  return submitQuestionRequest(
+    `/api/questions/${encodeURIComponent(questionId)}`,
+    "PUT",
+    {
       text: question.text.trim(),
       answers: question.answers.map((answer) => ({
         text: answer.text.trim(),
         isCorrect: answer.isCorrect,
       })),
-    })),
-  });
+    },
+    "Failed to update question. Please try again.",
+  );
 }
