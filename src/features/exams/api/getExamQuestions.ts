@@ -28,7 +28,7 @@ export default async function getExamQuestions(
     throw new Error(`Failed to fetch exam questions: ${response.status}`);
   }
 
-   const result: QuestionsResponse = await response.json();
+  const result: QuestionsResponse = await response.json();
 
   return result;
 }

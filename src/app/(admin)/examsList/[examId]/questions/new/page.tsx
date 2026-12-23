@@ -1,9 +1,25 @@
-import React from 'react'
+import { notFound } from "next/navigation";
 
-export default function AddNewQuestion() {
+import AdminBreadcrumbs from "@/features/admin/components/AdminBreadcrumbs";
+import getExamById from "@/features/exams/api/getExamById";
+
+interface AddNewQuestionPageProps {
+  params: Promise<{ examId: string }>;
+}
+
+export default async function AddNewQuestion({ params }: AddNewQuestionPageProps) {
+  const { examId } = await params;
+  const exam = await getExamById(examId);
+
+  if (!exam) notFound();
+
   return (
-    <div>AddNewQuestion
-    
-    </div>
-  )
+    <>
+      <AdminBreadcrumbs
+        currentLabel="Add New Question"
+        examTitle={exam.title}
+      />
+      <div>AddNewQuestion</div>
+    </>
+  );
 }

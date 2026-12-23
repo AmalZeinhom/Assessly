@@ -35,11 +35,7 @@ export default async function getExamById(
   const result: ExamDetailsResponse = await response.json();
 
   if (!response.ok || !result.status || !result.payload?.exam) {
-    console.error("Get Exam API Error:", {
-      status: response.status,
-      requestedId: examId,
-      result,
-    });
+    
     throw new Error(result.message ?? `Failed to fetch exam: ${response.status}`);
   }
 

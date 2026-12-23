@@ -8,6 +8,7 @@ const breadcrumbLabels: Record<string, string> = {
   examsList: "Exams",
   accountSettings: "Account Settings",
   auditLog: "Audit Log",
+  questions: "Questions",
   edit: "Edit Diploma",
 };
 
@@ -15,25 +16,33 @@ interface AdminBreadcrumbsProps {
   currentLabel?: string;
   diplomaTitle?: string;
   examTitle?: string;
+  questionTitle?: string;
 }
 
 export default function AdminBreadcrumbs({
   currentLabel,
   diplomaTitle,
   examTitle,
+  questionTitle,
 }: AdminBreadcrumbsProps) {
   const pathname = usePathname();
 
   const segments = pathname.split("/").filter(Boolean);
 
+  const isDiplomaDetailRoute =
+    segments[0] === "diplomasList" &&
+    (segments.length === 2 ||
+      (segments.length === 3 && segments[2] === "edit"));
+  const isExamDetailRoute =
+    segments[0] === "examsList" &&
+    (segments.length === 2 ||
+      (segments.length === 3 && segments[2] === "edit"));
+  const isQuestionRoute =
+    segments[0] === "examsList" && segments[2] === "questions";
+
   if (
     currentLabel === undefined &&
-    ((segments[0] === "diplomasList" &&
-      (segments.length === 2 ||
-        (segments.length === 3 && segments[2] === "edit"))) ||
-    (segments[0] === "examsList" &&
-      (segments.length === 2 ||
-        (segments.length === 3 && segments[2] === "edit"))))
+    (isDiplomaDetailRoute || isExamDetailRoute || isQuestionRoute)
   ) {
     return null;
   }
@@ -50,6 +59,13 @@ export default function AdminBreadcrumbs({
       label = diplomaTitle;
     } else if (index === 1 && segments[0] === "examsList" && examTitle) {
       label = examTitle;
+    } else if (
+      index === 3 &&
+      segments[0] === "examsList" &&
+      segments[2] === "questions" &&
+      questionTitle
+    ) {
+      label = questionTitle;
     }
 
     return {

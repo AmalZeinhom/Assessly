@@ -22,7 +22,7 @@ interface ExamFormProps {
   mode: "create" | "edit";
   diplomas: Diploma[];
   initialData?: Exam;
-  exam: Exam;
+  exam?: Exam;
   questions: Question[];
   isSuperAdmin: boolean;
 }
@@ -320,13 +320,13 @@ export default function ExamForm({
             questions={questions}
             isSuperAdmin={isSuperAdmin}
             onView={(questionId) => {
-              router.push(`/examsList/${exam.id}/questions/${questionId}`);
+              router.push(`/examsList/${exam?.id}/questions/${questionId}`);
             }}
             onEdit={(questionId) => {
-              router.push(`/examsList/${exam.id}/questions/${questionId}/edit`);
+              router.push(`/examsList/${exam?.id}/questions/${questionId}/edit`);
             }}
             onAdd={() => {
-              router.push(`/examsList/${exam.id}/questions/new`);
+              router.push(`/examsList/${exam?.id}/questions/new`);
             }}
             onDelete={(questionId) => {
               const question = questions.find((item) => item.id === questionId);

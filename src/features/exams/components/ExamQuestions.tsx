@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Eye, Pencil, Trash2, PlusCircle, ArrowDownAZ, ArrowUpAZ } from "lucide-react";
+import {
+  Eye,
+  Pencil,
+  Trash2,
+  PlusCircle,
+  ArrowDownAZ,
+  ArrowUpAZ,
+} from "lucide-react";
 import ActionMenu, {
   type ActionMenuItem,
 } from "@/components/ui/menu/ActionMenu";
@@ -76,8 +83,8 @@ export default function ExamQuestions({
                 label: "Add",
                 icon: PlusCircle,
                 variant: "add",
-                onClick: () => onAdd()
-              }
+                onClick: () => onAdd(),
+              },
             ];
             if (canManageQuestion) {
               actions.push(

@@ -41,13 +41,19 @@ function formatDate(date: string) {
   }).format(parsedDate);
 }
 
-export default function ExamDetails({ exam, isSuperAdmin, questions }: ExamDetailsProps) {
+export default function ExamDetails({
+  exam,
+  isSuperAdmin,
+  questions,
+}: ExamDetailsProps) {
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
 
-  const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
+  const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(
+    null,
+  );
   const [isDeletingQuestion, setIsDeletingQuestion] = useState(false);
   const [questionDeleteError, setQuestionDeleteError] = useState("");
 
