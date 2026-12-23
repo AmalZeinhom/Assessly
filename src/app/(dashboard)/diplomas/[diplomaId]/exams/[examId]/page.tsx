@@ -27,6 +27,7 @@ export default async function ExamIdPage({ params }: ExamPageProps) {
     (exam) => exam.id === examId,
   );
 
+
   const publicQuestions = questions.map(({ id, text, answers }) => ({
     id,
     text,
@@ -38,7 +39,7 @@ export default async function ExamIdPage({ params }: ExamPageProps) {
   return (
     <DashboardPageLayout
       title={`${currentExam?.title}`}
-      label={`Diplomas / ${currentExam?.diploma.title} / ${currentExam?.title}`}
+      label={`Diplomas / ${currentExam?.diploma?.title} / ${currentExam?.title}`}
       backHref={`/diplomas/${diplomaId}/exams`}
       icon={CircleQuestionMark}
     >
