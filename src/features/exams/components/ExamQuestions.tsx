@@ -70,7 +70,6 @@ export default function ExamQuestions({
       ) : (
         <div className="divide-y divide-gray-100">
           {sortedQuestions.map((question, index) => {
-            const canManageQuestion = !question.immutable || isSuperAdmin;
 
             const actions: ActionMenuItem[] = [
               {
@@ -85,23 +84,19 @@ export default function ExamQuestions({
                 variant: "add",
                 onClick: () => onAdd(),
               },
+              {
+                label: "Edit",
+                icon: Pencil,
+                variant: "edit",
+                onClick: () => onEdit(question.id),
+              },
+              {
+                label: "Delete",
+                icon: Trash2,
+                variant: "delete",
+                onClick: () => onDelete(question.id),
+              },
             ];
-            if (canManageQuestion) {
-              actions.push(
-                {
-                  label: "Edit",
-                  icon: Pencil,
-                  variant: "edit",
-                  onClick: () => onEdit(question.id),
-                },
-                {
-                  label: "Delete",
-                  icon: Trash2,
-                  variant: "delete",
-                  onClick: () => onDelete(question.id),
-                },
-              );
-            }
 
             return (
               <div
