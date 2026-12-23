@@ -17,9 +17,14 @@ import Button from "@/components/ui/button/Button";
 import ConfirmDialog from "@/components/ui/dialog/ConfirmDialog";
 import { deleteExam } from "@/features/exams/actions/deleteExam";
 import type { Exam } from "@/features/exams/types/exams.type";
+import ExamQuestions from "./ExamQuestions";
+import { deleteQuestion } from "../actions/deleteQuestion";
+import { Question } from "../types/questions.type";
 
 interface ExamDetailsProps {
   exam: Exam;
+  questions: Question[];
+  isSuperAdmin: boolean;
 }
 
 function formatDate(date: string) {
@@ -36,13 +41,17 @@ function formatDate(date: string) {
   }).format(parsedDate);
 }
 
-export default function ExamDetails({ exam }: ExamDetailsProps) {
+export default function ExamDetails({ exam, isSuperAdmin, questions }: ExamDetailsProps) {
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleDelete = async () => {
+  const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
+  const [isDeletingQuestion, setIsDeletingQuestion] = useState(false);
+  const [questionDeleteError, setQuestionDeleteError] = useState("");
+
+  const handleDeleteExam = async () => {
     setIsDeleting(true);
     setError("");
 
@@ -59,6 +68,29 @@ export default function ExamDetails({ exam }: ExamDetailsProps) {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsDeleting(false);
+    }
+  };
+
+  const handleDeleteQuestion = async () => {
+    if (!selectedQuestion) return;
+
+    setIsDeletingQuestion(true);
+    setQuestionDeleteError("");
+
+    try {
+      const result = await deleteQuestion(selectedQuestion.id);
+
+      if (!result.ok) {
+        setQuestionDeleteError(result.message);
+        return;
+      }
+
+      setSelectedQuestion(null);
+      router.refresh();
+    } catch {
+      setQuestionDeleteError("Something went wrong. Please try again.");
+    } finally {
+      setIsDeletingQuestion(false);
     }
   };
 
@@ -212,6 +244,27 @@ export default function ExamDetails({ exam }: ExamDetailsProps) {
             </div>
           </aside>
         </div>
+
+        <ExamQuestions
+          questions={questions}
+          isSuperAdmin={isSuperAdmin}
+          onView={(questionId) => {
+            router.push(`/examsList/${exam.id}/questions/${questionId}`);
+          }}
+          onEdit={(questionId) => {
+            router.push(`/examsList/${exam.id}/questions/${questionId}/edit`);
+          }}
+          onAdd={() => {
+            router.push(`/examsList/${exam.id}/questions/new`);
+          }}
+          onDelete={(questionId) => {
+            const question = questions.find((item) => item.id === questionId);
+            if (question) {
+              setQuestionDeleteError("");
+              setSelectedQuestion(question);
+            }
+          }}
+        />
       </section>
 
       <ConfirmDialog
@@ -221,9 +274,24 @@ export default function ExamDetails({ exam }: ExamDetailsProps) {
         confirmText="Delete Exam"
         isLoading={isDeleting}
         error={error}
-        onConfirm={handleDelete}
+        onConfirm={handleDeleteExam}
         onClose={() => {
           if (!isDeleting) setIsDialogOpen(false);
+        }}
+      />
+
+      <ConfirmDialog
+        isOpen={!!selectedQuestion}
+        title="Delete Question"
+        description={`Are you sure you want to delete this question?`}
+        confirmText="Delete Question"
+        isLoading={isDeletingQuestion}
+        error={questionDeleteError}
+        onConfirm={handleDeleteQuestion}
+        onClose={() => {
+          if (!isDeletingQuestion) {
+            setSelectedQuestion(null);
+          }
         }}
       />
     </>

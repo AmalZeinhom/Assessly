@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 
 export interface ActionMenuItem {
   label: string;

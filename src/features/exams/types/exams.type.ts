@@ -63,3 +63,12 @@ export interface GetExamsParams {
   sortOrder?: SortOrder;
   search?: string;
 }
+
+export interface ExamQuestion {
+  id: string;
+  text: string;
+  examId: string;
+  immutable: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
