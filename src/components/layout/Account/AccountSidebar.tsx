@@ -27,7 +27,7 @@ export default function AccountSidebar({
   const pathName = usePathname();
 
   return (
-    <nav className="min-h-dvh flex flex-col gap-3 mx-3 rounded-lg px-4 py-7 border border-dashed border-gray-300 bg-white">
+    <nav className="mx-3 flex min-w-0 flex-row gap-2 overflow-x-auto rounded-lg border border-dashed border-gray-300 bg-white p-2 md:min-h-dvh md:flex-col md:gap-3 md:px-4 md:py-7">
       {navigationItems.map((item) => {
         const Icon = item.icon;
         const href = `${baseHref}/${item.href}`;
@@ -43,8 +43,7 @@ export default function AccountSidebar({
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={`
-              flex h-9.5 items-center gap-3
-              border px-3 text-sm transition-colors rounded-lg
+              flex h-10 shrink-0 items-center gap-3 rounded-lg border px-3 text-sm transition-colors md:w-full
               ${
                 isActive
                   ? "border-blue-500 bg-blue-100 text-blue-600"
@@ -59,7 +58,7 @@ export default function AccountSidebar({
       })}
 
       <button
-        className="bg-red-50 text-red-600 rounded-lg mt-auto flex justify-center items-center gap-2 h-9.5 px-3 cursor-pointer hover:bg-red-100 transition-colors"
+        className="mt-0 flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-50 px-3 text-red-600 transition-colors hover:bg-red-100 md:mt-auto"
         type="button"
       >
         <LogOut size={16} className="text-red-600 -scale-x-100" />

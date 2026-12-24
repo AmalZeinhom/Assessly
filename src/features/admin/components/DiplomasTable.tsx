@@ -37,7 +37,7 @@ export default function DiplomasTable({
 
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white font-mono">
-      <table className="w-full min-w-17.5 table-fixed border-collapse">
+      <table className="w-full min-w-[640px] table-fixed border-collapse">
         <thead className="bg-blue-600 text-left text-sm text-white">
           <tr>
             <th className="w-24 px-4 py-3 font-medium">Image</th>

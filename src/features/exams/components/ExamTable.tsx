@@ -52,7 +52,7 @@ export default function ExamsTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white font-mono h-vh">
+    <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white font-mono">
       <table className="w-full min-w-212.5 table-fixed border-collapse">
         <thead className="bg-blue-600 text-left text-sm text-white">
           <tr>

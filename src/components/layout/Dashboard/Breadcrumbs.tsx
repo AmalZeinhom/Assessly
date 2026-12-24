@@ -11,15 +11,18 @@ interface BreadcrumbsProps {
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="px-4 py-3 bg-white mb-5">
-      <ol className="flex items-center gap-2 text-sm">
+    <nav
+      aria-label="Breadcrumb"
+      className="mb-3 w-full overflow-x-auto bg-white px-3 py-3 sm:px-4 sm:mb-5"
+    >
+      <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
 
           return (
             <li
               key={`${item.label}-${index}`}
-              className="flex items-center gap-2 text-gray-400"
+              className="flex min-w-0 items-center gap-2 text-gray-400"
             >
               {index > 0 && (
                 <span aria-hidden="true" className="text-gray-400">

@@ -287,11 +287,11 @@ export default function ExamForm({
               </p>
             )}
 
-            <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
+            <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end">
               <Link
                 href="/examsList"
                 aria-disabled={isSubmitting}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 ${
+                className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 ${
                   isSubmitting ? "pointer-events-none opacity-50" : ""
                 }`}
               >
@@ -302,7 +302,7 @@ export default function ExamForm({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Save size={17} />
                 {isSubmitting

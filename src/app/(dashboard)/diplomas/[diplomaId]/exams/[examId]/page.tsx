@@ -43,7 +43,7 @@ export default async function ExamIdPage({ params }: ExamPageProps) {
       backHref={`/diplomas/${diplomaId}/exams`}
       icon={CircleQuestionMark}
     >
-      <section className="p-6 w-full bg-surface mx-3">
+      <section className="mx-3 w-auto bg-surface p-4 sm:p-6">
         <ExamSession
           examId={examId}
           diplomaId={diplomaId}

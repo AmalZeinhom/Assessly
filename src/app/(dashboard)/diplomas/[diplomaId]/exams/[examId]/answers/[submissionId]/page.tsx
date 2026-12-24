@@ -50,10 +50,10 @@ export default async function AnswerssPage({ params }: ResultsPageProps) {
       label={`Diplomas / ${diplomaTitle} / ${submission.examTitle}`}
       backHref= {`/diplomas/${diplomaId}/exams/${examId}`}
     >
-      <main  className="space-y-7 mx-6 bg-white">
-        <div className="p-6">
+      <main className="mx-3 space-y-7 bg-white sm:mx-6">
+        <div className="p-4 sm:p-6">
           <section className="space-y-2">
-            <div className="flex items-center justify-between gap-4 text-xs text-gray-500">
+            <div className="flex flex-col gap-2 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <p>
                 {diplomaTitle} - {submission.examTitle} Quiz
               </p>
@@ -115,7 +115,7 @@ export default async function AnswerssPage({ params }: ResultsPageProps) {
               </aside>
 
               
-              <div className="space-y-4 border border-dashed border-gray-200 p-3">
+              <div className="min-w-0 space-y-4 border border-dashed border-gray-200 p-3 sm:p-4">
                 {analytics.map((item) => {
                   const isCorrect = item.isCorrect;
 
@@ -143,7 +143,7 @@ export default async function AnswerssPage({ params }: ResultsPageProps) {
                           />
                         </span>
 
-                        <p className="text-xs text-gray-700">
+                        <p className="min-w-0 break-words text-xs text-gray-700">
                           {item.selectedAnswer?.text ?? "Not answered"}
                         </p>
                       </div>
@@ -153,7 +153,7 @@ export default async function AnswerssPage({ params }: ResultsPageProps) {
                         <div className="flex min-h-10 items-center gap-3 bg-emerald-50 px-3 py-2">
                           <span className="size-3 shrink-0 rounded-full border border-emerald-600" />
 
-                          <p className="text-xs text-gray-700">
+                          <p className="min-w-0 break-words text-xs text-gray-700">
                             {item.correctAnswer.text}
                           </p>
                         </div>

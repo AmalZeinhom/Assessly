@@ -115,7 +115,7 @@ export default function RegisterForm({ verifiedEmail }: RegisterFormProps) {
     >
       {step === 1 && (
         <>
-          <Image src={Progress2} alt="" />
+          <Image src={Progress2} alt="" className="h-auto w-full" />
 
           <div>
             <h1 className="font-inter font-extrabold text-2xl text-gray-800">
@@ -128,7 +128,7 @@ export default function RegisterForm({ verifiedEmail }: RegisterFormProps) {
           </div>
 
           <div className="space-y-5">
-            <div className="flex justify-center gap-2.5">
+            <div className="flex flex-col gap-5 sm:flex-row">
               <TextInput
                 label="First name"
                 placeholder="Amal"
@@ -183,7 +183,7 @@ export default function RegisterForm({ verifiedEmail }: RegisterFormProps) {
 
       {step === 2 && (
         <>
-          <Image src={Progress3} alt="" />
+          <Image src={Progress3} alt="" className="h-auto w-full" />
 
           <div>
             <h1 className="font-inter font-extrabold text-2xl text-gray-800">

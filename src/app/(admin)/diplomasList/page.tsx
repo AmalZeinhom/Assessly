@@ -63,7 +63,7 @@ export default async function DiplomasList({
 
   return (
     <section className="min-h-screen bg-gray-50">
-      <div className="sticky top-0 z-30 border-b border-gray-200 bg-white px-5 py-3">
+      <div className="sticky top-0 z-30 border-b border-gray-200 bg-white px-3 py-3 sm:px-5">
         <Pagination
           basePath="/diplomasList"
           page={metadata.page}
@@ -81,7 +81,7 @@ export default async function DiplomasList({
         />
       </div>
 
-      <div className="space-y-5 p-5">
+      <div className="space-y-5 p-3 sm:p-5">
         <DiplomasFilters
           search={search}
           immutable={immutableValue}

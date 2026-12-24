@@ -81,10 +81,10 @@ export default function ProfileForm({ user }: ProfilePageProps) {
       <form
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="w-full space-y-6 px-10 font-mono"
+        className="w-full space-y-6 px-0 font-mono sm:px-4 lg:px-10"
       >
         <div className="space-y-5">
-          <div className="flex justify-center gap-2.5">
+          <div className="flex flex-col gap-5 sm:flex-row">
             <TextInput
               label="First name"
               placeholder="First name"
@@ -147,11 +147,11 @@ export default function ProfileForm({ user }: ProfilePageProps) {
 
         <FormError message={errors.root?.serverError?.message} />
 
-        <div className="flex items-center justify-center gap-10">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-5">
           <button
             type="button"
             onClick={() => setIsDeleteDialogOpen(true)}
-            className="mt-7 h-11.5 w-full cursor-pointer bg-red-50 text-red-600 transition-all duration-300 hover:bg-red-100"
+            className="h-11.5 w-full cursor-pointer bg-red-50 text-red-600 transition-all duration-300 hover:bg-red-100"
           >
             Delete My Account
           </button>
@@ -159,7 +159,7 @@ export default function ProfileForm({ user }: ProfilePageProps) {
           <button
             type="submit"
             disabled={isSubmitting || !isDirty}
-            className="mt-7 h-11.5 w-full cursor-pointer bg-blue-600 text-white transition-all duration-300 hover:bg-blue-700 disabled:opacity-50"
+            className="h-11.5 w-full cursor-pointer bg-blue-600 text-white transition-all duration-300 hover:bg-blue-700 disabled:opacity-50"
           >
             {isSubmitting ? "Saving..." : "Save Changes"}
           </button>

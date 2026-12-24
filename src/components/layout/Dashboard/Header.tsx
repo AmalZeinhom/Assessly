@@ -15,7 +15,7 @@ export default function Header({title, icon: Icon, backHref, backButton} : Dashb
         <Link
           href={backHref}
           aria-label="Go Back"
-          className="flex w-9.5 h-15 shrink-0 items-center justify-center border border-blue-500 text-blue-600 hover:bg-blue-50 transition-colors rounded-lg"
+          className="flex h-14 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-500 text-blue-600 transition-colors hover:bg-blue-50"
         >
           <ChevronLeft size={20} />
         </Link>
@@ -24,10 +24,12 @@ export default function Header({title, icon: Icon, backHref, backButton} : Dashb
       ) : null}
 
 
-      <div className="flex min-h-15 flex-1 items-center gap-3 bg-blue-600 px-4 text-white rounded-lg">
+      <div className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-lg bg-blue-600 px-3 text-white sm:gap-3 sm:px-4">
         <Icon className="w-8 h-8" />
 
-        <h1 className="text-xl font-semibold font-inter">{title}</h1>
+        <h1 className="min-w-0 break-words text-lg font-semibold font-inter sm:text-xl">
+          {title}
+        </h1>
       </div>
     </header>
   );

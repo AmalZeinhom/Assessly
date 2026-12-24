@@ -51,7 +51,7 @@ export default function QuestionDetails({
   };
 
   return (
-    <section className="min-h-screen bg-gray-50 px-6 py-8">
+    <section className="min-h-screen bg-gray-50 px-4 py-6 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
             <Link
               href={`/examsList/${question.examId}`}
@@ -61,7 +61,7 @@ export default function QuestionDetails({
               Back to Exam
             </Link>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-6">
             <h2 className="text-lg font-semibold text-gray-900">
               Question Information
@@ -101,7 +101,7 @@ export default function QuestionDetails({
               </p>
             </div>
 
-            <div className=" flex justify-between items-center">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="mb-2 text-sm font-medium text-gray-500">
                 Question Status
               </p>
@@ -119,13 +119,13 @@ export default function QuestionDetails({
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
           {canManageQuestion && (
             <>
               <button
                 type="button"
                 onClick={() => setIsDeleteDialogOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-5 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-200 px-5 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
               >
                 <Trash2 size={16} />
                 Delete Question
@@ -133,7 +133,7 @@ export default function QuestionDetails({
 
               <Link
                 href={`/examsList/${question.examId}/questions/${question.id}/edit`}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
               >
                 <Pencil size={16} />
                 Edit Question

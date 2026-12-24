@@ -73,8 +73,8 @@ export default function DiplomaDetails({
 
   return (
     <>
-      <section className="min-h-screen bg-gray-50 p-6 lg:p-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <section className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
+        <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
           <Link
             href="/diplomasList"
             className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-blue-600"
@@ -83,10 +83,10 @@ export default function DiplomaDetails({
             Back to Diplomas
           </Link>
 
-          <div className="flex justify-center items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <Link
               href={`/diplomasList/${diploma.id}/edit`}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 sm:w-auto"
             >
               <PencilLine size={16} />
               Edit Diploma

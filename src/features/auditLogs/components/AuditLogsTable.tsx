@@ -118,7 +118,7 @@ export default function AuditLogsTable({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-212.5 border-collapse text-left">
+          <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="bg-blue-600 text-xs font-semibold uppercase tracking-wide text-white">
                 <th className="px-4 py-3">Action</th>

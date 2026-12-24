@@ -7,9 +7,9 @@ interface AuthLayoutProps {
 
 export default function layout({ children }: AuthLayoutProps) {
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-dvh min-w-0 flex-1">
       <AuthHero />
-      <main className="flex flex-1 items-center justify-center px-6 py-12">
+      <main className="flex min-w-0 flex-1 items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
         {children}
       </main>
     </div>

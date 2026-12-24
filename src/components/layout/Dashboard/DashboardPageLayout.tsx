@@ -25,9 +25,14 @@ export default function DashboardPageLayout({
     <>
       <Breadcrumbs items={[{ label: label }]} />
 
-      <Header title={title} icon={icon} backHref={backHref} backButton={backButton} />
+      <Header
+        title={title}
+        icon={icon}
+        backHref={backHref}
+        backButton={backButton}
+      />
 
-      <section className="mt-6">{children}</section>
+      <section className="mt-4 min-w-0 sm:mt-6">{children}</section>
     </>
   );
 }

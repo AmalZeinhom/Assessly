@@ -50,7 +50,7 @@ export default function ChangePasswordForm() {
   return (
     <form
       noValidate
-      className="w-full space-y-6 px-10 font-mono"
+      className="w-full space-y-6 px-0 font-mono sm:px-4 lg:px-10"
       onSubmit={handleSubmit(onSubmit)}
     >
       {passwordFields.map((field) => {

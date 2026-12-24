@@ -21,7 +21,7 @@ export default function UserProfile({
 
   return (
     <div
-      className={`flex items-center gap-2 border-t pt-4 ${
+      className={`flex items-center gap-2 border-t-0 pt-0 lg:border-t lg:pt-4 ${
         isDark ? "border-gray-700" : "border-blue-100"
       }`}
     >
@@ -51,14 +51,14 @@ export default function UserProfile({
 
       <div className="min-w-0 flex-1">
         <p
-          className={`truncate text-sm font-medium ${
+          className={`hidden truncate text-sm font-medium lg:block ${
             isDark ? "text-white" : "text-gray-600"
           }`}
         >
           {user.firstName}
         </p>
 
-        <p className={`truncate text-xs ${isDark ? "text-gray-400" : "text-gray-500"}`}>
+        <p className={`hidden truncate text-xs lg:block ${isDark ? "text-gray-400" : "text-gray-500"}`}>
           {user.email}
         </p>
       </div>

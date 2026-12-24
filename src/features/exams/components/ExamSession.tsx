@@ -221,12 +221,12 @@ export default function ExamSession({
   return (
     <section className="space-y-6">
       <header className="space-y-2 px-3">
-        <div className="flex items-center justify-between gap-4">
-          <h1 className="min-w-0 text-lg font-medium font-mono text-gray-800">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <h1 className="min-w-0 break-words text-base font-medium font-mono text-gray-800 sm:text-lg">
             {diplomaTitle} - {examTitle}
           </h1>
 
-          <div className="flex shrink-0 items-center gap-3 font-mono">
+          <div className="flex shrink-0 items-center justify-between gap-3 font-mono sm:justify-start">
             <span className="text-[11px] text-gray-500">
               Question{" "}
               <span className="font-bold text-blue-600">
@@ -262,8 +262,8 @@ export default function ExamSession({
         </div>
       </header>
 
-      <div className="space-y-5 rounded-xl border border-gray-200 p-6 font-mono">
-        <h2 className="text-lg font-semibold text-blue-600">
+      <div className="space-y-5 rounded-xl border border-gray-200 p-4 font-mono sm:p-6">
+        <h2 className="break-words text-lg font-semibold text-blue-600">
           {currentQuestion.text}
         </h2>
 
@@ -278,29 +278,29 @@ export default function ExamSession({
                 onClick={() => handleSelectAnswer(answer.id)}
                 disabled={isInteractionDisabled}
                 aria-pressed={isSelected}
-                className={`w-full cursor-pointer rounded-lg border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`flex w-full cursor-pointer items-start gap-2 rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:p-4 ${
                   isSelected
                     ? "border-blue-600 bg-blue-50 text-blue-700"
                     : "border-gray-200 hover:border-blue-400"
                 }`}
               >
-                <span className="mr-3 font-semibold">
+                <span className="shrink-0 font-semibold">
                   {String.fromCharCode(65 + index)}.
                 </span>
 
-                {answer.text}
+                <span className="min-w-0 break-words">{answer.text}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <footer className="flex justify-between">
+      <footer className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         <button
           type="button"
           onClick={handlePrevious}
           disabled={isFirstQuestion || isInteractionDisabled}
-          className="cursor-pointer rounded-lg border px-5 py-2 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 w-full cursor-pointer rounded-lg border px-5 py-2 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
         >
           Previous
         </button>
@@ -310,7 +310,7 @@ export default function ExamSession({
             type="button"
             onClick={() => handleSubmit("timeout")}
             disabled={isSubmitting || isSubmitted}
-            className="cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-11 w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             {isSubmitting ? "Submitting..." : "Retry Submission"}
           </button>
@@ -321,7 +321,7 @@ export default function ExamSession({
             disabled={
               isInteractionDisabled || (isLastQuestion && !allQuestionsAnswered)
             }
-            className="cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-11 w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             {isSubmitting
               ? "Submitting..."

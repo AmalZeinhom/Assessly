@@ -20,7 +20,7 @@ export default function SidebarNavigation() {
     const pathName = usePathname()
 
   return (
-    <nav className="mt-10 flex flex-col gap-3">
+    <nav className="col-span-2 flex min-w-0 flex-row gap-2 overflow-x-auto py-1 lg:mt-10 lg:w-full lg:flex-col lg:gap-3 lg:overflow-visible">
       {navigationItems.map((item) => {
         const Icon = item.icon;
 
@@ -36,8 +36,7 @@ export default function SidebarNavigation() {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={`
-              flex h-9.5 items-center gap-3
-              border px-3 text-sm transition-colors rounded-lg
+              flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm transition-colors lg:w-full lg:gap-3
               ${
                 isActive
                   ? "border-blue-500 bg-blue-100 text-blue-600"
