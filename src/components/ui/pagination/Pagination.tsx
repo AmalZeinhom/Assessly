@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReactNode } from "react";
 
 interface PaginationProps {
   basePath: string;
@@ -9,6 +10,7 @@ interface PaginationProps {
   searchParams?: Record<string, string | undefined>;
   actionHref?: string;
   actionLabel?: string;
+  action?: ReactNode
 }
 
 export default function Pagination({
@@ -20,6 +22,7 @@ export default function Pagination({
   searchParams = {},
   actionHref,
   actionLabel,
+  action
 }: PaginationProps) {
   const params = new URLSearchParams();
 
@@ -80,14 +83,15 @@ export default function Pagination({
       </div>
 
       <div className="flex justify-center md:justify-end">
-        {actionHref && actionLabel && (
-          <Link
-            href={actionHref}
-            className="rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-600"
-          >
-            {actionLabel}
-          </Link>
-        )}
+        {action ||
+          (actionHref && actionLabel && (
+            <Link
+              href={actionHref}
+              className="rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-600"
+            >
+              {actionLabel}
+            </Link>
+          ))}
       </div>
     </div>
   );

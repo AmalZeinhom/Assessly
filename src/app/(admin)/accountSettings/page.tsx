@@ -1,10 +1,5 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-export default function AccountSettings
-() {
-  return (
-    <div>AccountSettings
-        
-    </div>
-  )
+export default function AccountSettingsPage() {
+  redirect("/accountSettings/profile");
 }

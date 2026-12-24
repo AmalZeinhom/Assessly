@@ -3,7 +3,7 @@
 import Timer from "@/components/ui/timer/Timer";
 import submitExam from "@/features/submission/api/SubmitExam";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface ExamIdAnswer {
   id: string;
@@ -25,6 +25,45 @@ interface ExamSessionProps {
   questions: ExamQuestion[];
 }
 
+function getStoredAnswers(
+  examId: string,
+  questions: ExamQuestion[],
+): Record<string, string> {
+  try {
+    const storedAnswers = sessionStorage.getItem(`exam-${examId}-answers`);
+
+    if (!storedAnswers) return {};
+
+    const parsedAnswers: unknown = JSON.parse(storedAnswers);
+
+    if (
+      !parsedAnswers ||
+      typeof parsedAnswers !== "object" ||
+      Array.isArray(parsedAnswers)
+    ) {
+      return {};
+    }
+
+    const validAnswers: Record<string, string> = {};
+
+    for (const question of questions) {
+      const answerId = (parsedAnswers as Record<string, unknown>)[question.id];
+
+      const isValidAnswer = question.answers.some(
+        (answer) => answer.id === answerId,
+      );
+
+      if (typeof answerId === "string" && isValidAnswer) {
+        validAnswers[question.id] = answerId;
+      }
+    }
+
+    return validAnswers;
+  } catch {
+    return {};
+  }
+}
+
 export default function ExamSession({
   examId,
   diplomaId,
@@ -39,18 +78,49 @@ export default function ExamSession({
     Record<string, string>
   >({});
 
+  const [isAnswersRestored, setIsAnswersRestored] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isTimeUp, setIsTimeUp] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  const submissionLockRef = useRef(false);
 
   const router = useRouter();
 
   const totalQuestions = questions.length;
 
+  const answersStorageKey = `exam-${examId}-answers`;
+  const startedAtStorageKey = `exam-${examId}-startedAt`;
+
+  // Restore answers from sessionStorage.
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      const restoredAnswers = getStoredAnswers(examId, questions);
+
+      setSelectedAnswers(restoredAnswers);
+      setIsAnswersRestored(true);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [examId, questions]);
+
+  useEffect(() => {
+    if (!isAnswersRestored) return;
+
+    sessionStorage.setItem(answersStorageKey, JSON.stringify(selectedAnswers));
+  }, [answersStorageKey, selectedAnswers, isAnswersRestored]);
+
   if (totalQuestions === 0) {
     return <p>No questions available for this exam.</p>;
   }
 
+  if (!isAnswersRestored) {
+    return <p>Restoring your exam...</p>;
+  }
+
   const currentQuestion = questions[currentQuestionIndex];
+
   const selectedAnswerId = selectedAnswers[currentQuestion.id];
 
   const allQuestionsAnswered = questions.every((question) =>
@@ -60,7 +130,11 @@ export default function ExamSession({
   const isFirstQuestion = currentQuestionIndex === 0;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
 
+  const isInteractionDisabled = isTimeUp || isSubmitting || isSubmitted;
+
   function handleSelectAnswer(answerId: string) {
+    if (isInteractionDisabled) return;
+
     setSelectedAnswers((previousAnswers) => ({
       ...previousAnswers,
       [currentQuestion.id]: answerId,
@@ -68,35 +142,41 @@ export default function ExamSession({
   }
 
   function handleNext() {
-    if (!isLastQuestion) {
-      setCurrentQuestionIndex((previous) => previous + 1);
-    }
+    if (isLastQuestion || isInteractionDisabled) return;
+
+    setCurrentQuestionIndex((previous) => previous + 1);
   }
 
   function handlePrevious() {
-    if (!isFirstQuestion) {
-      setCurrentQuestionIndex((previous) => previous - 1);
-    }
+    if (isFirstQuestion || isInteractionDisabled) return;
+
+    setCurrentQuestionIndex((previous) => previous - 1);
   }
 
-  async function handleSubmit() {
-    if (isSubmitting) return;
+  async function handleSubmit(reason: "manual" | "timeout") {
+    if (submissionLockRef.current || isSubmitted) return;
 
-    // selectedAnswers are an object, but the API is waiting an array. So we used (Object.keys) to convert from object to array
-    if (Object.keys(selectedAnswers).length !== totalQuestions) {
+    if (reason === "manual" && !allQuestionsAnswered) {
       setSubmitError("Please answer all questions before submitting.");
       return;
     }
+
+    submissionLockRef.current = true;
 
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-      const storageKey = `exam-${examId}-startedAt`;
-      const storedStartedAt = sessionStorage.getItem(storageKey);
+      const storedStartedAt = sessionStorage.getItem(startedAtStorageKey);
 
       if (!storedStartedAt) {
         throw new Error("Exam start time not found.");
+      }
+
+      const startedAtTimestamp = Number(storedStartedAt);
+
+      if (!Number.isFinite(startedAtTimestamp) || startedAtTimestamp <= 0) {
+        throw new Error("Invalid exam start time.");
       }
 
       const answers = Object.entries(selectedAnswers).map(
@@ -109,23 +189,33 @@ export default function ExamSession({
       const result = await submitExam({
         examId,
         answers,
-        startedAt: new Date(Number(storedStartedAt)).toISOString(),
+        startedAt: new Date(startedAtTimestamp).toISOString(),
       });
 
       const submissionId = result.payload.submission.id;
 
-      sessionStorage.removeItem(storageKey);
+      setIsSubmitted(true);
 
-      router.push(
+      sessionStorage.removeItem(startedAtStorageKey);
+      sessionStorage.removeItem(answersStorageKey);
+
+      router.replace(
         `/diplomas/${diplomaId}/exams/${examId}/answers/${submissionId}`,
       );
     } catch (error) {
+      submissionLockRef.current = false;
+
       setSubmitError(
         error instanceof Error ? error.message : "Something went wrong.",
       );
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  function handleTimeUp() {
+    setIsTimeUp(true);
+    void handleSubmit("timeout");
   }
 
   return (
@@ -144,8 +234,14 @@ export default function ExamSession({
               </span>{" "}
               of {totalQuestions}
             </span>
+
             <div className="h-8 w-px bg-gray-200" aria-hidden="true" />
-            <Timer examId={examId} durationMinutes={durationMinutes} />
+
+            <Timer
+              examId={examId}
+              durationMinutes={durationMinutes}
+              onTimeUp={handleTimeUp}
+            />
           </div>
         </div>
 
@@ -166,7 +262,7 @@ export default function ExamSession({
         </div>
       </header>
 
-      <div className="space-y-5 font-mono rounded-xl border border-gray-200 p-6">
+      <div className="space-y-5 rounded-xl border border-gray-200 p-6 font-mono">
         <h2 className="text-lg font-semibold text-blue-600">
           {currentQuestion.text}
         </h2>
@@ -180,8 +276,9 @@ export default function ExamSession({
                 key={answer.id}
                 type="button"
                 onClick={() => handleSelectAnswer(answer.id)}
+                disabled={isInteractionDisabled}
                 aria-pressed={isSelected}
-                className={`w-full rounded-lg border p-4 text-left transition-colors cursor-pointer ${
+                className={`w-full cursor-pointer rounded-lg border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
                   isSelected
                     ? "border-blue-600 bg-blue-50 text-blue-700"
                     : "border-gray-200 hover:border-blue-400"
@@ -202,30 +299,55 @@ export default function ExamSession({
         <button
           type="button"
           onClick={handlePrevious}
-          disabled={isFirstQuestion || isSubmitting}
-          className="rounded-lg border px-5 py-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+          disabled={isFirstQuestion || isInteractionDisabled}
+          className="cursor-pointer rounded-lg border px-5 py-2 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
 
-        <button
-          type="button"
-          onClick={isLastQuestion ? handleSubmit : handleNext}
-          disabled={isSubmitting || (isLastQuestion && !allQuestionsAnswered)}
-          className="rounded-lg bg-blue-600 px-5 py-2 text-white cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {isSubmitting ? "Submitting..." : isLastQuestion ? "Submit" : "Next"}
-        </button>
+        {isTimeUp ? (
+          <button
+            type="button"
+            onClick={() => handleSubmit("timeout")}
+            disabled={isSubmitting || isSubmitted}
+            className="cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {isSubmitting ? "Submitting..." : "Retry Submission"}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={isLastQuestion ? () => handleSubmit("manual") : handleNext}
+            disabled={
+              isInteractionDisabled || (isLastQuestion && !allQuestionsAnswered)
+            }
+            className="cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {isSubmitting
+              ? "Submitting..."
+              : isLastQuestion
+                ? "Submit"
+                : "Next"}
+          </button>
+        )}
       </footer>
 
-      {submitError && (
-        <p role="alert" className="text-sm text-red-600 text-center">
-          {submitError}
+      {isTimeUp && isSubmitting && (
+        <p role="status" className="text-center text-sm text-amber-600">
+          Time is up! Your exam is being submitted automatically...
         </p>
       )}
 
-      {isLastQuestion && !allQuestionsAnswered && (
-        <p className="text-sm text-gray-500 text-center">
+      {submitError && (
+        <p role="alert" className="text-center text-sm text-red-600">
+          {isTimeUp
+            ? "Automatic submission failed. Please retry."
+            : submitError}
+        </p>
+      )}
+
+      {isLastQuestion && !allQuestionsAnswered && !isTimeUp && (
+        <p className="text-center text-sm text-gray-500">
           Please answer all questions before submitting.
         </p>
       )}

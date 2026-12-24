@@ -7,6 +7,8 @@ const breadcrumbLabels: Record<string, string> = {
   diplomasList: "Diplomas",
   examsList: "Exams",
   accountSettings: "Account Settings",
+  profile: "Profile",
+  "change-password": "Change Password",
   auditLog: "Audit Log",
   edit: "Edit Diploma",
 };
@@ -38,10 +40,15 @@ export default function AdminBreadcrumbs({
       (segments.length === 3 && segments[2] === "edit"));
   const isQuestionRoute =
     segments[0] === "examsList" && segments[2] === "questions";
+  const isAuditLogDetailRoute =
+    segments[0] === "auditLog" && segments.length === 2;
 
   if (
     currentLabel === undefined &&
-    (isDiplomaDetailRoute || isExamDetailRoute || isQuestionRoute)
+    (isDiplomaDetailRoute ||
+      isExamDetailRoute ||
+      isQuestionRoute ||
+      isAuditLogDetailRoute)
   ) {
     return null;
   }

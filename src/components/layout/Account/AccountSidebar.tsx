@@ -7,32 +7,40 @@ import { usePathname } from "next/navigation";
 const navigationItems = [
   {
     label: "Profile",
-    href: "/account/profile",
+    href: "profile",
     icon: UserCircle,
   },
   {
     label: "Change Password",
-    href: "/account/change-password",
+    href: "change-password",
     icon: Lock,
   },
 ];
-export default function AccountSidebar() {
+
+interface AccountSidebarProps {
+  baseHref?: string;
+}
+
+export default function AccountSidebar({
+  baseHref = "/account",
+}: AccountSidebarProps) {
   const pathName = usePathname();
 
   return (
     <nav className="min-h-dvh flex flex-col gap-3 mx-3 rounded-lg px-4 py-7 border border-dashed border-gray-300 bg-white">
       {navigationItems.map((item) => {
         const Icon = item.icon;
+        const href = `${baseHref}/${item.href}`;
 
         const isActive =
-          item.href === "/diplomas"
+          href === "/diplomas"
             ? pathName.startsWith("/diplomas")
-            : pathName === item.href;
+            : pathName === href;
 
         return (
           <Link
-            key={item.href}
-            href={item.href}
+            key={href}
+            href={href}
             aria-current={isActive ? "page" : undefined}
             className={`
               flex h-9.5 items-center gap-3
